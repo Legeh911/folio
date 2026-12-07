@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio — Pan-African Fiction Club</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E59A1A',
+        'success': '#1F6E4A',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#525C87',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3CCFE',
+        'light-on-secondary-container': '#4C5680',
+        'light-tertiary': '#4B2E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#694300',
+        'light-on-tertiary-container': '#FAAB2E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#D9DADC',
+        'light-surface-bright': '#F8F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F3',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#BBC4F6',
+        'dark-on-secondary': '#242E56',
+        'dark-secondary-container': '#3B446E',
+        'dark-on-secondary-container': '#A9B3E3',
+        'dark-tertiary': '#FFB954',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#694300',
+        'dark-on-tertiary-container': '#FAAB2E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E2E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#282A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E1E2E4',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E1E2E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail (Shell Parity) -->
+    <aside class="hidden md:flex w-60 shrink-0 min-h-[1024px] bg-light-surface-container-lowest flex-col justify-between p-5 border-r border-light-outline-variant/40" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <a href="home.html" class="flex items-center gap-2.5 px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_stories</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Folio</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="home.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="discover.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">Discover</span>
+          </a>
+          <a href="my-library.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">library_books</span>
+            <span data-design-text-token="label-lg">My Library</span>
+          </a>
+          <a href="rooms.html" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded bg-light-surface-variant text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">forum</span>
+              <span data-design-text-token="label-lg">Reading Rooms</span>
+            </span>
+          </a>
+          <a href="discussions.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_bubble_outline</span>
+            <span data-design-text-token="label-lg">Discussions</span>
+          </a>
+          <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-3 pt-4 border-t border-light-outline-variant/40">
+        <a href="settings.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md">Settings</span>
+        </a>
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4NUyMKR04aMwFPUGkoTKTGLu_DH8j8AwjrEXM4TAQypu5KbS_756ZvUVVZHNbnXBQK5_jXYj0AI_oa_QZY8L4DOw6uFwfSnCZzDmthAMEwhi2ADVPF92Gx0mNWe-P0J_GkD5Nk8WsVSrZnZ2JSNStmrCD3F8xF33czDwV4Aojv1Nprb7BFt3VnIg0iKFpUssT2s3mvRKZTsbsIaXjiVZmelAqycc4xmQ-39gNm10im3STIJamuYw" alt="Abena Mensah" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Abena Mensah</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Accra · 14 books</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Contextual Detail Header -->
+      <header class="h-16 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/40 px-4 md:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="rooms.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Reading Rooms</span>
+          </a>
+          <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Pan-African Fiction Club</span>
+        </div>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-md">Invite members</span>
+        </button>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-5xl mx-auto px-4 md:px-8 py-6 md:py-8 flex flex-col gap-8">
+        <!-- Room Hero Summary -->
+        <section aria-label="Room overview" class="bg-light-surface-container-lowest rounded-md p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+          <div class="flex flex-col gap-2 max-w-prose">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-secondary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Public Room</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">142 members · Hosted by Kwame Boateng</span>
+            </div>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">Pan-African Fiction Club</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              A calm weekly circle reading contemporary and classic African literature together. Currently reading Americanah (Ch. 14).
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low text-success font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              Joined
+            </span>
+          </div>
+        </section>
+
+        <!-- 5 Room Tabs: Books, Discussions, Highlights, Members, About -->
+        <div class="flex flex-col gap-6">
+          <div class="border-b border-light-outline-variant/40 flex items-center gap-2 overflow-x-auto" role="tablist" aria-label="Room sections">
+            <button type="button" role="tab" id="tab-books" aria-selected="true" aria-controls="panel-books" onclick="switchRoomTab(&#39;books&#39;)" class="px-4 py-3 border-b-2 border-light-primary text-light-primary font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Books (4)</span>
+            </button>
+            <button type="button" role="tab" id="tab-discussions" aria-selected="false" aria-controls="panel-discussions" onclick="switchRoomTab(&#39;discussions&#39;)" class="px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Discussions (12)</span>
+            </button>
+            <button type="button" role="tab" id="tab-highlights" aria-selected="false" aria-controls="panel-highlights" onclick="switchRoomTab(&#39;highlights&#39;)" class="px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Highlights (28)</span>
+            </button>
+            <button type="button" role="tab" id="tab-members" aria-selected="false" aria-controls="panel-members" onclick="switchRoomTab(&#39;members&#39;)" class="px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">Members (142)</span>
+            </button>
+            <button type="button" role="tab" id="tab-about" aria-selected="false" aria-controls="panel-about" onclick="switchRoomTab(&#39;about&#39;)" class="px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap">
+              <span data-design-text-token="label-lg">About</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-3 py-3"><a href="members.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md"><span class="material-symbols-outlined" aria-hidden="true">shield_person</span>Manage members</a><a href="competition.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md"><span class="material-symbols-outlined" aria-hidden="true">emoji_events</span>Reading competition</a></div>
+
+          <!-- Tab 1: Books (Default Visible) -->
+          <section id="panel-books" role="tabpanel" aria-labelledby="tab-books" class="flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Shared collection</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Opening a shared book starts your own private reading session.</p>
+              </div>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+                <span data-design-text-token="label-md">Add book to room</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 flex flex-col justify-between gap-4 shadow-sm">
+                <div class="flex gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA739uAuynugffKlGq3_1EBzNcOkL1ZemSCv-LHMLzQTlF3X3DYjPxVcAqOUdO87JeShHzLYgM0vk7TWfoIdTTO-AK7fznP9gaJwf1gZeX6ybLDG_8hEjMkDNFD9n4lq9QIhdi1WW6D2PynjdnkIwDYZliT5EP3_jS1lJN89oDEGX2ruH67yT6eHz5u5wBpBDNB6qNj3H9fOUG-14vphVP9h_vUi0m_DQnI8BjRqi7ttB4Dx5_gzE2uTg5F" alt="Americanah book cover" class="w-16 h-24 rounded-sm object-cover shrink-0 shadow-sm">
+                  <div class="min-w-0 flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Currently Reading</span>
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Americanah</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chimamanda Ngozi Adichie</p>
+                  </div>
+                </div>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Added by Kwame · 84 readers</p>
+                <footer>
+                  <button type="button" class="w-full px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-md">Open in reader (54%)</button>
+                </footer>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 flex flex-col justify-between gap-4 shadow-sm">
+                <div class="flex gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCloIY9UrBnfllnOxf2WGUg7bZJ54lg_LCj_N1hoZndNnhFeyjzwSSnM4cVCXJ64XGJ1uj8U254frGYq30iAle4E-kE_C4fe7I7_EU5tK9UyAsytfRAuy5zSU-bUrgJxJ12tpW-308EpbtY2PodXWHlB1LrJNJZAdwvTrHBV1fE9CP8M44cpdlJ1Dnnd_fDzFvaCpQJsycUDmkhaN45jYDMoOFoGSaWOQY09__6VO7rFkD06B2mlXX0B7cZVF4ohA" alt="Purple Hibiscus book cover" class="w-16 h-24 rounded-sm object-cover shrink-0 shadow-sm">
+                  <div class="min-w-0 flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Next Pick</span>
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Purple Hibiscus</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chimamanda Ngozi Adichie</p>
+                  </div>
+                </div>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Added by Abena · EPUB</p>
+                <footer>
+                  <button type="button" class="w-full px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Start reading</button>
+                </footer>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 flex flex-col justify-between gap-4 shadow-sm">
+                <div class="flex gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEZpmzwgOJCvXiixUcvhc_9Ii45ui7tWrXmhbMfiIRZbi5JDLsksdMKwSxeGi3Ocz0G7VuzWC8G_8PLNHrxSb8-DzubiXS_YXqka-13hwIaUW2t35Fz5xGPyhsE52OWhuPHJIO9eHDZRq5rDa0NXNVpTEA3_50Xg2hoQFsqi36B7BS6fK5-G9iprhoBFGNmFnjjWAvBzsaRWTXTYYuRryxHO4_huzfhH2jd629zhiMaTs5IQg5IEIRHLdjpXs" alt="Stay with Me book cover" class="w-16 h-24 rounded-sm object-cover shrink-0 shadow-sm">
+                  <div class="min-w-0 flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Completed</span>
+                    <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Stay with Me</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ayọ̀bámi Adébáyọ̀</p>
+                  </div>
+                </div>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19 shared highlights</p>
+                <footer>
+                  <button type="button" class="w-full px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Open in reader</button>
+                </footer>
+              </article>
+            </div>
+          </section>
+
+          <!-- Tab 2: Discussions -->
+          <section id="panel-discussions" role="tabpanel" aria-labelledby="tab-discussions" hidden class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Chapter discussions</h2>
+              <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">New topic</button>
+            </div>
+            <article class="bg-light-surface-container-lowest rounded-md p-5 flex flex-col gap-2 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Chapter 14 · Americanah</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18 replies</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">How does Ifemelu’s voice shift once she returns to Accra?</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Started by Kwame Boateng · Last reply 24m ago</p>
+            </article>
+          </section>
+
+          <!-- Tab 3: Highlights -->
+          <section id="panel-highlights" role="tabpanel" aria-labelledby="tab-highlights" hidden class="flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Shared highlights</h2>
+            <article class="bg-light-surface-container-lowest rounded-md p-5 flex flex-col gap-3 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Kwame Boateng</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Americanah · p. 214</span>
+              </div>
+              <blockquote class="bg-light-surface-container-low rounded px-4 py-3 font-body text-body-md text-light-on-surface border-l-2 border-accent">
+                “Ifemelu’s blog becomes her way of translating silence into something named and visible.”
+              </blockquote>
+            </article>
+          </section>
+
+          <!-- Tab 4: Members -->
+          <section id="panel-members" role="tabpanel" aria-labelledby="tab-members" hidden class="flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Members</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="bg-light-surface-container-lowest rounded-md p-4 flex items-center gap-3 shadow-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbVNGetWQWLX1sDe5wtedC_kUUsC4seJbOiDnhVLxHV8yCCrP1ya5gDwVZranW1tUlbiEMayBxl9b5OKpo8JyZzpCvdFwzGgN5VRv2OQQn3EvK2JaOxVFvbruaaNM3aojt-3ELL_feU3v9Te7jQmI8OOifaUSsN_E-i1J8GIJlhmpKfOq66JQYkYpTN8G21ODPdflmpH4ZpsKdmCcW_D1fT-czjZJEBseABx6R0sh1699HrHEo" alt="Kwame Boateng" class="w-10 h-10 rounded-full object-cover">
+                <div>
+                  <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Kwame Boateng</p>
+                  <p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Host</p>
+                </div>
+              </div>
+              <div class="bg-light-surface-container-lowest rounded-md p-4 flex items-center gap-3 shadow-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4NUyMKR04aMwFPUGkoTKTGLu_DH8j8AwjrEXM4TAQypu5KbS_756ZvUVVZHNbnXBQK5_jXYj0AI_oa_QZY8L4DOw6uFwfSnCZzDmthAMEwhi2ADVPF92Gx0mNWe-P0J_GkD5Nk8WsVSrZnZ2JSNStmrCD3F8xF33czDwV4Aojv1Nprb7BFt3VnIg0iKFpUssT2s3mvRKZTsbsIaXjiVZmelAqycc4xmQ-39gNm10im3STIJamuYw" alt="Abena Mensah" class="w-10 h-10 rounded-full object-cover">
+                <div>
+                  <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Abena Mensah</p>
+                  <p class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Moderator</p>
+                </div>
+              </div>
+              <div class="bg-light-surface-container-lowest rounded-md p-4 flex items-center gap-3 shadow-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5FpX07unY_DZPk4cAJvbGk8O5w4cz7-AzcTYsZ25WI6omAV9zeKawJWxoLuPS1Zz6d0F97FP_ZT39oWq9yRewO-DmIsFT5he8DcZZ_oW6QwrIeXpREm5m6SjOPC3HVHY4O-nIZtwY5w9_c1zo0fKR_0dVqYdFJNEqY5N47nwRsKKCrYU5U0zyMRM6uKbc-vXbxCG4mb4ZLI5GExMxtGHY9MW6yp-5U8EBjofd97nNiN4r2aHt6z0" alt="Akosua Mensah" class="w-10 h-10 rounded-full object-cover">
+                <div>
+                  <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Akosua Mensah</p>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Member</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 5: About -->
+          <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden class="flex flex-col gap-4">
+            <div class="bg-light-surface-container-lowest rounded-md p-6 flex flex-col gap-4 shadow-sm max-w-prose">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">About this room</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Public reading circle dedicated to contemporary and classic African literature. Spoilers for upcoming chapters stay marked by chapter number.
+              </p>
+              <div class="pt-3 border-t border-light-outline-variant/40 flex items-center justify-between gap-4">
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Leaving removes room access without deleting your personal reading history or private notes.</p>
+                <button type="button" class="px-4 py-2 rounded bg-light-error-container text-light-on-error-container font-label text-label-md shrink-0" data-design-text-token="label-md">Leave room</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const tabs = ['books', 'discussions', 'highlights', 'members', 'about'];
+    function switchRoomTab(active) {
+      tabs.forEach((t) => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const isSelected = t === active;
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        panel.hidden = !isSelected;
+        btn.className = isSelected
+          ? 'px-4 py-3 border-b-2 border-light-primary text-light-primary font-label text-label-lg whitespace-nowrap'
+          : 'px-4 py-3 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap';
+      });
+    }
+  </script>
+
+
+<script src="../assets/app.js"></script></body></html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio — Read Deeply Together</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E59A1A',
+        'success': '#1F6E4A',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#525C87',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3CCFE',
+        'light-on-secondary-container': '#4C5680',
+        'light-tertiary': '#4B2E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#694300',
+        'light-on-tertiary-container': '#FAAB2E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#D9DADC',
+        'light-surface-bright': '#F8F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F3',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#BBC4F6',
+        'dark-on-secondary': '#242E56',
+        'dark-secondary-container': '#3B446E',
+        'dark-on-secondary-container': '#A9B3E3',
+        'dark-tertiary': '#FFB954',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#694300',
+        'dark-on-tertiary-container': '#FAAB2E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E2E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#282A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E1E2E4',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E1E2E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Site Navigation -->
+    <header class="h-16 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/40 px-6 md:px-10 flex items-center justify-between gap-6 sticky top-0 z-20">
+      <a href="#top" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_stories</span>
+        </span>
+        <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Folio</span>
+      </a>
+
+      <nav aria-label="Site navigation" class="hidden md:flex items-center gap-6">
+        <a href="#concept" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">How it works</a>
+        <a href="#interests" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Interests</a>
+        <a href="app/rooms.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Communities</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="switchAuth(&#39;signin&#39;)" class="px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md" data-design-text-token="label-md">Sign in</button>
+        <button type="button" onclick="switchAuth(&#39;signup&#39;)" class="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md" data-design-text-token="label-md">Get started</button>
+      </div>
+    </header>
+
+    <!-- Main Landing & Onboarding Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-6 md:px-10 py-10 md:py-14 flex flex-col gap-14">
+      <!-- Hero & Auth Split -->
+      <section aria-label="Welcome to Folio" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left: Concept Explanation -->
+        <div class="lg:col-span-7 flex flex-col gap-6 pt-2">
+          <span class="self-start px-3 py-1 rounded-full bg-light-surface-container-low text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">
+            Social reading for thoughtful circles
+          </span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Read deeply together, keep your private notes yours.</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Upload your EPUB or PDF books, read in calm distraction-free themes, and join reading rooms where shared highlights spark chapter conversations—without ever exposing your private margin notes.
+          </p>
+
+          <!-- Three Core Pillars -->
+          <div id="concept" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="bg-light-surface-container-lowest rounded-md p-4 flex flex-col gap-1.5 shadow-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">menu_book</span>
+              <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Calm Reader</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Light, warm, and dark themes with custom typography.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-md p-4 flex flex-col gap-1.5 shadow-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">lock</span>
+              <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Private by Default</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Notes stay private unless you choose to share them.</p>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-md p-4 flex flex-col gap-1.5 shadow-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">forum</span>
+              <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Reading Rooms</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Public clubs and private circles organized by book.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Sign-up / Sign-in & Profile Setup Card -->
+        <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-md p-6 flex flex-col gap-5 shadow-sm">
+          <div class="grid grid-cols-2 gap-1 bg-light-surface-container-low p-1 rounded" role="tablist" aria-label="Account access">
+            <button type="button" role="tab" id="auth-tab-signup" aria-selected="true" onclick="switchAuth(&#39;signup&#39;)" class="py-2 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm">
+              <span data-design-text-token="label-md">Create account</span>
+            </button>
+            <button type="button" role="tab" id="auth-tab-signin" aria-selected="false" onclick="switchAuth(&#39;signin&#39;)" class="py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+              <span data-design-text-token="label-md">Sign in</span>
+            </button>
+          </div>
+
+          <!-- Sign Up Form -->
+          <form id="form-signup" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="signup-name" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Full name</label>
+              <input id="signup-name" type="text" placeholder="Abena Mensah" class="w-full rounded bg-light-surface-container-low border-none px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-2 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="signup-email" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Email address</label>
+              <input id="signup-email" type="email" placeholder="abena@example.com" class="w-full rounded bg-light-surface-container-low border-none px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-2 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="signup-password" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Password</label>
+              <input id="signup-password" type="password" placeholder="At least 8 characters" class="w-full rounded bg-light-surface-container-low border-none px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-2 focus:ring-light-primary">
+            </div>
+            <button type="button" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              Create profile &amp; continue
+            </button>
+          </form>
+
+          <!-- Sign In Form (Hidden by default) -->
+          <form id="form-signin" hidden class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="signin-email" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Email address</label>
+              <input id="signin-email" type="email" placeholder="abena@example.com" class="w-full rounded bg-light-surface-container-low border-none px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-2 focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="signin-password" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Password</label>
+              <input id="signin-password" type="password" placeholder="Enter your password" class="w-full rounded bg-light-surface-container-low border-none px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-2 focus:ring-light-primary">
+            </div>
+            <button type="button" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              Sign in to Folio
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Step 2: Interest Selection & Suggested Communities -->
+      <section id="interests" aria-labelledby="interests-heading" class="bg-light-surface-container-lowest rounded-md p-6 md:p-8 flex flex-col gap-6 shadow-sm">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">ONBOARDING PREVIEW</span>
+          <h2 id="interests-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Choose your reading interests</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Pick three or more topics to personalize your Home dashboard and suggested reading rooms.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Reading interests">
+          <button type="button" aria-pressed="true" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">African Literature</button>
+          <button type="button" aria-pressed="true" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Technology</button>
+          <button type="button" aria-pressed="true" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Business</button>
+          <button type="button" aria-pressed="false" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md" data-design-text-token="label-md">Fiction</button>
+          <button type="button" aria-pressed="false" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md" data-design-text-token="label-md">Faith</button>
+          <button type="button" aria-pressed="false" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md" data-design-text-token="label-md">Personal Development</button>
+          <button type="button" aria-pressed="false" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md" data-design-text-token="label-md">History &amp; Essays</button>
+        </div>
+
+        <!-- Suggested Reading Communities -->
+        <div id="communities" class="pt-4 border-t border-light-outline-variant/40 flex flex-col gap-4">
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Suggested reading communities</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-light-surface-container-low rounded-md p-4 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Pan-African Fiction Club</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Public · 142 members · Reading Americanah</p>
+              </div>
+              <button type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Join room</button>
+            </div>
+
+            <div class="bg-light-surface-container-low rounded-md p-4 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Accra Tech &amp; Product Circle</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Public · 88 members · Reading The Lean Startup</p>
+              </div>
+              <button type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Join room</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant/40 bg-light-surface-container-lowest py-6 px-6 md:px-10">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Folio — Calm social reading</span>
+        <div class="flex items-center gap-6 font-label text-label-sm text-light-on-surface-variant">
+          <a href="app/settings.html" class="hover:text-light-on-surface">Privacy</a>
+          <a href="app/settings.html" class="hover:text-light-on-surface">Terms</a>
+          <a href="app/settings.html" class="hover:text-light-on-surface">Help</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function switchAuth(mode) {
+      const signupForm = document.getElementById('form-signup');
+      const signinForm = document.getElementById('form-signin');
+      const signupTab = document.getElementById('auth-tab-signup');
+      const signinTab = document.getElementById('auth-tab-signin');
+      if (mode === 'signup') {
+        signupForm.hidden = false;
+        signinForm.hidden = true;
+        signupTab.setAttribute('aria-selected', 'true');
+        signinTab.setAttribute('aria-selected', 'false');
+        signupTab.className = 'py-2 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm';
+        signinTab.className = 'py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+      } else {
+        signupForm.hidden = true;
+        signinForm.hidden = false;
+        signupTab.setAttribute('aria-selected', 'false');
+        signinTab.setAttribute('aria-selected', 'true');
+        signinTab.className = 'py-2 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm';
+        signupTab.className = 'py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+      }
+    }
+  </script>
+
+
+<script src="assets/app.js"></script></body></html>

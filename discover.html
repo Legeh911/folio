@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio — Discover</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E59A1A',
+        'success': '#1F6E4A',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#525C87',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3CCFE',
+        'light-on-secondary-container': '#4C5680',
+        'light-tertiary': '#4B2E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#694300',
+        'light-on-tertiary-container': '#FAAB2E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#D9DADC',
+        'light-surface-bright': '#F8F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F3',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#BBC4F6',
+        'dark-on-secondary': '#242E56',
+        'dark-secondary-container': '#3B446E',
+        'dark-on-secondary-container': '#A9B3E3',
+        'dark-tertiary': '#FFB954',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#694300',
+        'dark-on-tertiary-container': '#FAAB2E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E2E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#282A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E1E2E4',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E1E2E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail (Shell Parity) -->
+    <aside class="hidden md:flex w-60 shrink-0 min-h-[1024px] bg-light-surface-container-lowest flex-col justify-between p-5 border-r border-light-outline-variant/40" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <a href="home.html" class="flex items-center gap-2.5 px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_stories</span>
+          </span>
+          <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Folio</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="home.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="discover.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-surface-variant text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">Discover</span>
+          </a>
+          <a href="my-library.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">library_books</span>
+            <span data-design-text-token="label-lg">My Library</span>
+          </a>
+          <a href="rooms.html" class="flex items-center justify-between px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+              <span data-design-text-token="label-lg">Reading Rooms</span>
+            </span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="New room activity" class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+          <a href="discussions.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_bubble_outline</span>
+            <span data-design-text-token="label-lg">Discussions</span>
+          </a>
+          <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-3 pt-4 border-t border-light-outline-variant/40">
+        <a href="settings.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md">Settings</span>
+        </a>
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4NUyMKR04aMwFPUGkoTKTGLu_DH8j8AwjrEXM4TAQypu5KbS_756ZvUVVZHNbnXBQK5_jXYj0AI_oa_QZY8L4DOw6uFwfSnCZzDmthAMEwhi2ADVPF92Gx0mNWe-P0J_GkD5Nk8WsVSrZnZ2JSNStmrCD3F8xF33czDwV4Aojv1Nprb7BFt3VnIg0iKFpUssT2s3mvRKZTsbsIaXjiVZmelAqycc4xmQ-39gNm10im3STIJamuYw" alt="Abena Mensah" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Abena Mensah</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Accra · 14 books</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Search & Utility Header (Shell Parity) -->
+      <header class="h-16 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/40 px-4 md:px-8 flex items-center justify-between gap-4 md:gap-6 sticky top-0 z-20">
+        <div class="flex-1 max-w-lg min-w-0">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full bg-light-surface-container-low rounded px-3.5 py-2 focus-within:bg-light-surface-container-lowest focus-within:ring-2 focus-within:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant mr-2.5 shrink-0" aria-hidden="true">search</span>
+            <input id="search-input-01" type="search" aria-label="Search books, authors, rooms, and readers" placeholder="Search books, authors, rooms, or readers..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </form>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Create room</span>
+          </button>
+
+          <div class="relative">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            </button>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-accent text-light-on-surface font-mono text-mono-sm">
+              <span data-design-text-token="mono-sm">3</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Discover Content -->
+      <main class="flex-1 w-full max-w-5xl mx-auto px-4 md:px-8 py-6 md:py-8 flex flex-col gap-10">
+        <!-- Page Header & Interest Categories -->
+        <section aria-label="Discover header" class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">Discover</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Explore books, active reading rooms, authors, and thoughtful readers across your interests.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Browse by category">
+            <button type="button" aria-pressed="true" class="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">All</span>
+            </button>
+            <button type="button" aria-pressed="false" class="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">African Literature</span>
+            </button>
+            <button type="button" aria-pressed="false" class="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">Fiction</span>
+            </button>
+            <button type="button" aria-pressed="false" class="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">Business</span>
+            </button>
+            <button type="button" aria-pressed="false" class="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">Technology</span>
+            </button>
+            <button type="button" aria-pressed="false" class="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">Faith</span>
+            </button>
+            <button type="button" aria-pressed="false" class="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm whitespace-nowrap">
+              <span data-design-text-token="label-sm">Personal Development</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Trending Books -->
+        <section aria-labelledby="trending-books-heading" class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4">
+            <h2 id="trending-books-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Trending books</h2>
+            <a href="public-library.html" class="font-label text-label-md text-light-primary hover:underline shrink-0" data-design-text-token="label-md">View all</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 flex flex-col justify-between gap-4 shadow-sm">
+              <div class="flex gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCloIY9UrBnfllnOxf2WGUg7bZJ54lg_LCj_N1hoZndNnhFeyjzwSSnM4cVCXJ64XGJ1uj8U254frGYq30iAle4E-kE_C4fe7I7_EU5tK9UyAsytfRAuy5zSU-bUrgJxJ12tpW-308EpbtY2PodXWHlB1LrJNJZAdwvTrHBV1fE9CP8M44cpdlJ1Dnnd_fDzFvaCpQJsycUDmkhaN45jYDMoOFoGSaWOQY09__6VO7rFkD06B2mlXX0B7cZVF4ohA" alt="Purple Hibiscus book cover" class="w-16 h-24 rounded-sm object-cover shrink-0 shadow-sm">
+                <div class="min-w-0 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">African Literature</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Purple Hibiscus</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chimamanda Ngozi Adichie</p>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between pt-2">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 rooms reading</span>
+                <button type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-sm">Add to library</button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 flex flex-col justify-between gap-4 shadow-sm">
+              <div class="flex gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHON73AK6l4mbnuuq1F1ftuiBy-gBIyniYYkkdghq8YlErdCCFvOMWYuA55Mix5Kx8GkXgFnhBc_YRPNAfhOJRVSjxjXlMqiE6ZuSFf1i9BO9jpF-xoU8hHEwoC2R5i8ss-wlRBL9f2ymD8PsmjsC0r-eF5s-ioBRPtWR6wRGr9maLCm0FtPUHBW67VOgecsNsss0rJCuSUDGTDiYFDj3vvUcHhxX7XXQjrpbSJb_p46KJfpfMdEvbkE55p2h9HFBQ" alt="Things Fall Apart book cover" class="w-16 h-24 rounded-sm object-cover shrink-0 shadow-sm">
+                <div class="min-w-0 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Classic Fiction</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Things Fall Apart</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chinua Achebe</p>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between pt-2">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 rooms reading</span>
+                <button type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-sm">Add to library</button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 flex flex-col justify-between gap-4 shadow-sm">
+              <div class="flex gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDS9_Ya4eHbjd1ggB8L55mfhxYL5OnrUl32uRacHX3kpTxP4UX6_sMyrlVHtdHV0e9XkvrrDK9RxOaeypwY2lwKnDzT8p-L5U_jv8KN6q3U0TxdauHr-ajdHJg7iFVm8zbe_8IPhUI4HcUW-JZS5WECpIYpUSrqqjx0SkS7aFiZ-k5zTSuCnuzESQ_OJIOFqq3ONT8aME08AaNkCnnyMzNsCPjZH5ARhtVu6z4FwaR88dzj8sSz1NkdQ94gN8sk" alt="Atomic Habits book cover" class="w-16 h-24 rounded-sm object-cover shrink-0 shadow-sm">
+                <div class="min-w-0 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Personal Dev</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Atomic Habits</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">James Clear</p>
+                </div>
+              </div>
+              <footer class="flex items-center justify-between pt-2">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 rooms reading</span>
+                <button type="button" class="px-3.5 py-1.5 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">In library</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Reading Rooms Directory -->
+        <section aria-labelledby="discover-rooms-heading" class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4">
+            <h2 id="discover-rooms-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Reading rooms to join</h2>
+            <a href="rooms.html" class="font-label text-label-md text-light-primary hover:underline shrink-0" data-design-text-token="label-md">Browse directory</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 flex flex-col justify-between gap-4 shadow-sm">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Public</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">96 members</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">West African Founders Book Club</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Bi-weekly deep dives on technology, product strategy, and scaling teams.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-2">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Reading: Zero to One</span>
+                <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change" data-design-text-token="label-md">Join room</button>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-md p-5 flex flex-col justify-between gap-4 shadow-sm">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span>
+                    <span data-design-text-token="label-sm">Private</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">28 members</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Quiet Faith &amp; Theology Circle</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Invite-preferred study group sharing weekly chapter reflections and prayers.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-2">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Approval required</span>
+                <button type="button" class="px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Request access</button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Readers to Follow -->
+        <section aria-labelledby="readers-heading" class="flex flex-col gap-4">
+          <h2 id="readers-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Readers to follow</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article class="bg-light-surface-container-lowest rounded-md p-5 flex items-center justify-between gap-3 shadow-sm">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbVNGetWQWLX1sDe5wtedC_kUUsC4seJbOiDnhVLxHV8yCCrP1ya5gDwVZranW1tUlbiEMayBxl9b5OKpo8JyZzpCvdFwzGgN5VRv2OQQn3EvK2JaOxVFvbruaaNM3aojt-3ELL_feU3v9Te7jQmI8OOifaUSsN_E-i1J8GIJlhmpKfOq66JQYkYpTN8G21ODPdflmpH4ZpsKdmCcW_D1fT-czjZJEBseABx6R0sh1699HrHEo" alt="Kwame Boateng" class="w-11 h-11 rounded-full object-cover shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Kwame Boateng</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">African Literature · Fiction</p>
+                </div>
+              </div>
+              <button type="button" class="px-3.5 py-1.5 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm">Following</button>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-md p-5 flex items-center justify-between gap-3 shadow-sm">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5FpX07unY_DZPk4cAJvbGk8O5w4cz7-AzcTYsZ25WI6omAV9zeKawJWxoLuPS1Zz6d0F97FP_ZT39oWq9yRewO-DmIsFT5he8DcZZ_oW6QwrIeXpREm5m6SjOPC3HVHY4O-nIZtwY5w9_c1zo0fKR_0dVqYdFJNEqY5N47nwRsKKCrYU5U0zyMRM6uKbc-vXbxCG4mb4ZLI5GExMxtGHY9MW6yp-5U8EBjofd97nNiN4r2aHt6z0" alt="Akosua Mensah" class="w-11 h-11 rounded-full object-cover shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Akosua Mensah</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Tech · Business Strategy</p>
+                </div>
+              </div>
+              <button type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Follow</button>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-md p-5 flex items-center justify-between gap-3 shadow-sm">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4NUyMKR04aMwFPUGkoTKTGLu_DH8j8AwjrEXM4TAQypu5KbS_756ZvUVVZHNbnXBQK5_jXYj0AI_oa_QZY8L4DOw6uFwfSnCZzDmthAMEwhi2ADVPF92Gx0mNWe-P0J_GkD5Nk8WsVSrZnZ2JSNStmrCD3F8xF33czDwV4Aojv1Nprb7BFt3VnIg0iKFpUssT2s3mvRKZTsbsIaXjiVZmelAqycc4xmQ-39gNm10im3STIJamuYw" alt="Kofi Boateng" class="w-11 h-11 rounded-full object-cover shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Efua Asante</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Faith · Personal Dev</p>
+                </div>
+              </div>
+              <button type="button" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Follow</button>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+<script src="../assets/app.js"></script></body></html>

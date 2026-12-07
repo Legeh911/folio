@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio — The Reader</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E59A1A',
+        'success': '#1F6E4A',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#525C87',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3CCFE',
+        'light-on-secondary-container': '#4C5680',
+        'light-tertiary': '#4B2E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#694300',
+        'light-on-tertiary-container': '#FAAB2E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#D9DADC',
+        'light-surface-bright': '#F8F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#EDEEF0',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F3',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#BBC4F6',
+        'dark-on-secondary': '#242E56',
+        'dark-secondary-container': '#3B446E',
+        'dark-on-secondary-container': '#A9B3E3',
+        'dark-tertiary': '#FFB954',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#694300',
+        'dark-on-tertiary-container': '#FAAB2E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E2E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#282A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E1E2E4',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E1E2E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="reader-shell" class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Contextual Reader Header (Task Flow: Back button, no root tabs) -->
+    <header class="h-16 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/40 px-4 md:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="my-library.html" aria-label="Back to My Library" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Library</span>
+        </a>
+        <div class="min-w-0">
+          <p class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Americanah</p>
+          <p class="font-mono text-mono-sm text-light-on-surface-variant truncate tabular-nums" data-design-text-token="mono-sm">Ch. 14 · p. 218 of 402</p>
+        </div>
+      </div>
+
+      <!-- Reader Controls: Typography, Themes, Search, Bookmark -->
+      <div class="flex items-center gap-2 md:gap-3 shrink-0">
+        <!-- Font Size & Family -->
+        <div class="hidden sm:flex items-center gap-1 bg-light-surface-container-low rounded p-1" role="group" aria-label="Typography controls">
+          <button type="button" onclick="adjustSize(-1)" aria-label="Decrease font size" class="px-2 py-1 rounded text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-sm">A-</button>
+          <button type="button" onclick="adjustSize(1)" aria-label="Increase font size" class="px-2 py-1 rounded text-light-on-surface hover:bg-light-surface-container-lowest font-label text-label-sm">A+</button>
+          <button type="button" id="font-toggle" onclick="toggleFont()" class="px-2.5 py-1 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Serif</button>
+        </div>
+
+        <!-- Theme Switcher: Light, Warm, Dark -->
+        <div class="flex items-center gap-1 bg-light-surface-container-low rounded p-1" role="group" aria-label="Reading theme">
+          <button type="button" onclick="setTheme(&#39;light&#39;)" id="theme-light" aria-pressed="true" class="px-2.5 py-1 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Light</button>
+          <button type="button" onclick="setTheme(&#39;warm&#39;)" id="theme-warm" aria-pressed="false" class="px-2.5 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Warm</button>
+          <button type="button" onclick="setTheme(&#39;dark&#39;)" id="theme-dark" aria-pressed="false" class="px-2.5 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Dark</button>
+        </div>
+
+        <!-- Search within book -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search within book" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </button>
+
+        <!-- Bookmark toggle -->
+        <button data-component-id="button-icon-active" data-component-type="button" data-component-variant="icon" type="button" id="bookmark-btn" onclick="toggleBookmark()" aria-label="Bookmark this page" aria-pressed="true" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant text-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Reading Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+      <!-- Reading Canvas -->
+      <main id="reading-canvas" class="flex-1 flex flex-col justify-between px-6 md:px-12 py-10 bg-light-surface text-light-on-surface transition-colors duration-state-change">
+        <article id="reading-prose" class="max-w-prose mx-auto w-full flex flex-col gap-6 font-headline text-body-lg">
+          <header class="flex flex-col gap-2 pb-4 border-b border-light-outline-variant/40">
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Part Three · Chapter 14</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface" data-design-text-token="display-lg">Accra &amp; London</h1>
+          </header>
+
+          <p class="leading-relaxed text-pretty">
+            By late afternoon the rain had cleared from Osu, leaving the air sharp with salt and wet asphalt. Across the lagoon, ferries traced slow white lines toward Labone while street vendors stacked roasted plantain beside small pyramids of groundnuts.
+          </p>
+
+          <p class="leading-relaxed text-pretty">
+            <mark class="bg-accent/25 text-inherit px-1 py-0.5 rounded-sm">Every city asks its newcomers to edit their sentences before they speak, yet the truest stories always surface in the margins we keep for ourselves.</mark>
+            She closed her notebook, listening to the hum of generators settling into their evening rhythm.
+          </p>
+
+          <p class="leading-relaxed text-pretty">
+            In London, years earlier, the silence had felt heavier—more like glass than water. Friends gathered in cramped kitchens over spiced tea, trading news from home and arguing over which novelists captured the exact cadence of a Accra Sunday.
+          </p>
+
+          <p class="leading-relaxed text-pretty">
+            Now, reading back through her old drafts, she saw how much had changed simply because she had kept writing things down without waiting for permission.
+          </p>
+        </article>
+
+        <!-- Bottom Reading Progress & Paging -->
+        <footer class="max-w-prose mx-auto w-full pt-10 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-4">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Page 218 of 402 · 12 min left in chapter</span>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">54%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-low overflow-hidden" role="progressbar" aria-valuenow="54" aria-valuemin="0" aria-valuemax="100" aria-label="Reading progress 54 percent">
+            <div class="h-full bg-light-primary rounded-full" style="width: 54%;"></div>
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              <span data-design-text-token="label-md">Previous page</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+              <span data-design-text-token="label-md">Next page</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </footer>
+      </main>
+
+      <!-- Companion Notes & Room Highlights Panel -->
+      <aside aria-label="Notes and room highlights" class="w-full lg:w-96 shrink-0 bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant/40 p-6 flex flex-col gap-5">
+        <!-- Panel Tabs -->
+        <div class="grid grid-cols-2 gap-1 bg-light-surface-container-low p-1 rounded" role="tablist" aria-label="Annotations view">
+          <button type="button" role="tab" id="tab-private" aria-selected="true" aria-controls="panel-private" onclick="switchPanel(&#39;private&#39;)" class="px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm">
+            <span data-design-text-token="label-md">Private Notes (2)</span>
+          </button>
+          <button type="button" role="tab" id="tab-shared" aria-selected="false" aria-controls="panel-shared" onclick="switchPanel(&#39;shared&#39;)" class="px-3 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+            <span data-design-text-token="label-md">Room Shared (6)</span>
+          </button>
+        </div>
+
+        <!-- Private Notes Panel -->
+        <div id="panel-private" role="tabpanel" aria-labelledby="tab-private" class="flex flex-col gap-4">
+          <div class="bg-light-surface-container-low rounded p-3.5 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">lock</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Private notes stay visible only to you unless you deliberately share a highlight to a room.
+            </p>
+          </div>
+
+          <!-- Private Note 1 -->
+          <article class="bg-light-surface-container-low rounded-md p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">p. 218 · Highlight</span>
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">visibility_off</span>
+                Private
+              </span>
+            </div>
+            <blockquote class="font-body text-body-sm text-light-on-surface border-l-2 border-accent pl-3">
+              “Every city asks its newcomers to edit their sentences before they speak...”
+            </blockquote>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Reminds me of moving between Accra and London—how quickly your ear adjusts.
+            </p>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">share</span>
+                <span data-design-text-token="label-sm">Share to room</span>
+              </button>
+              <button type="button" class="px-2.5 py-1.5 rounded text-light-error hover:bg-light-error-container/40 font-label text-label-sm" data-design-text-token="label-sm">Delete</button>
+            </div>
+          </article>
+
+          <!-- Add Private Note -->
+          <form class="flex flex-col gap-2.5 pt-2 border-t border-light-outline-variant/40">
+            <label for="new-note" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Add private note on p. 218</label>
+            <textarea id="new-note" rows="3" placeholder="Write a personal reflection..." class="w-full rounded bg-light-surface-container-low border-none p-3 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-2 focus:ring-light-primary"></textarea>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="self-end px-4 py-2 rounded bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+              <span data-design-text-token="label-md">Save private note</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Room Shared Highlights Panel (Hidden by default) -->
+        <div id="panel-shared" role="tabpanel" aria-labelledby="tab-shared" hidden class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Pan-African Fiction Club</span>
+            <a href="room.html?id=1" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Open room</a>
+          </div>
+
+          <article class="bg-light-surface-container-low rounded-md p-4 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbVNGetWQWLX1sDe5wtedC_kUUsC4seJbOiDnhVLxHV8yCCrP1ya5gDwVZranW1tUlbiEMayBxl9b5OKpo8JyZzpCvdFwzGgN5VRv2OQQn3EvK2JaOxVFvbruaaNM3aojt-3ELL_feU3v9Te7jQmI8OOifaUSsN_E-i1J8GIJlhmpKfOq66JQYkYpTN8G21ODPdflmpH4ZpsKdmCcW_D1fT-czjZJEBseABx6R0sh1699HrHEo" alt="Kwame Boateng" class="w-6 h-6 rounded-full object-cover">
+                <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Kwame Boateng</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">p. 214</span>
+            </div>
+            <blockquote class="font-body text-body-sm text-light-on-surface border-l-2 border-accent pl-3">
+              “Ifemelu’s blog becomes her way of translating silence into something named and visible.”
+            </blockquote>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">18 replies in Ch. 14 discussion</span>
+          </article>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    let currentSize = 18;
+    let isSerif = true;
+    let isBookmarked = true;
+
+    function adjustSize(delta) {
+      currentSize = Math.min(24, Math.max(15, currentSize + delta * 2));
+      document.getElementById('reading-prose').style.fontSize = currentSize + 'px';
+    }
+
+    function toggleFont() {
+      isSerif = !isSerif;
+      const prose = document.getElementById('reading-prose');
+      const btn = document.getElementById('font-toggle');
+      if (isSerif) {
+        prose.classList.remove('font-body');
+        prose.classList.add('font-headline');
+        btn.textContent = 'Serif';
+      } else {
+        prose.classList.remove('font-headline');
+        prose.classList.add('font-body');
+        btn.textContent = 'Sans';
+      }
+    }
+
+    function setTheme(mode) {
+      const canvas = document.getElementById('reading-canvas');
+      const themes = ['light', 'warm', 'dark'];
+      themes.forEach((t) => {
+        const btn = document.getElementById('theme-' + t);
+        btn.setAttribute('aria-pressed', t === mode ? 'true' : 'false');
+        btn.className = t === mode
+          ? 'px-2.5 py-1 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm'
+          : 'px-2.5 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm';
+      });
+      canvas.classList.remove('bg-light-surface', 'text-light-on-surface', 'bg-light-surface-container-low', 'bg-dark-surface', 'text-dark-on-surface');
+      if (mode === 'light') {
+        canvas.classList.add('bg-light-surface', 'text-light-on-surface');
+      } else if (mode === 'warm') {
+        canvas.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+      } else {
+        canvas.classList.add('bg-dark-surface', 'text-dark-on-surface');
+      }
+    }
+
+    function toggleBookmark() {
+      isBookmarked = !isBookmarked;
+      const btn = document.getElementById('bookmark-btn');
+      btn.setAttribute('aria-pressed', isBookmarked ? 'true' : 'false');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      icon.style.fontVariationSettings = isBookmarked ? "'FILL' 1" : "'FILL' 0";
+    }
+
+    function switchPanel(panel) {
+      const privPanel = document.getElementById('panel-private');
+      const sharedPanel = document.getElementById('panel-shared');
+      const privTab = document.getElementById('tab-private');
+      const sharedTab = document.getElementById('tab-shared');
+      if (panel === 'private') {
+        privPanel.hidden = false;
+        sharedPanel.hidden = true;
+        privTab.setAttribute('aria-selected', 'true');
+        sharedTab.setAttribute('aria-selected', 'false');
+        privTab.className = 'px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm';
+        sharedTab.className = 'px-3 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+      } else {
+        privPanel.hidden = true;
+        sharedPanel.hidden = false;
+        privTab.setAttribute('aria-selected', 'false');
+        sharedTab.setAttribute('aria-selected', 'true');
+        sharedTab.className = 'px-3 py-2 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm';
+        privTab.className = 'px-3 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+      }
+    }
+  </script>
+
+
+<script src="../assets/app.js"></script></body></html>
