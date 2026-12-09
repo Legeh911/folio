@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // The real check happens server-side in requireUserId().
 const APP_PREFIXES = ["/home", "/discover", "/library", "/books", "/read", "/rooms", "/discussions", "/u", "/settings"];
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (!APP_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"))) return NextResponse.next();
   const hasSession =

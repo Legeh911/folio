@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { coverSrc } from "@/lib/urls";
 import { requireUserId } from "@/server/auth";
 import { getHomeDashboard } from "@/server/queries/home";
 import { Avatar, Cover } from "@/components/Avatar";
@@ -62,7 +63,7 @@ export default async function HomePage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <article className={`lg:col-span-8 p-6 flex flex-col sm:flex-row gap-6 ${card}`}>
-              <Cover title={primary.book.title} src={primary.book.coverKey} className="w-28 h-40" />
+              <Cover title={primary.book.title} src={coverSrc(primary.book)} className="w-28 h-40" />
               <div className="flex-1 flex flex-col justify-between gap-4 min-w-0">
                 <div className="flex flex-col gap-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -95,7 +96,7 @@ export default async function HomePage() {
             {secondary && (
               <article className={`lg:col-span-4 p-5 flex flex-col justify-between gap-4 ${card}`}>
                 <div className="flex gap-4">
-                  <Cover title={secondary.book.title} src={secondary.book.coverKey} className="w-16 h-24" />
+                  <Cover title={secondary.book.title} src={coverSrc(secondary.book)} className="w-16 h-24" />
                   <div className="flex flex-col gap-1 min-w-0">
                     {secondary.book.roomBooks[0] && <span className="font-label text-label-sm text-light-secondary">{secondary.book.roomBooks[0].room.name}</span>}
                     <h3 className="font-title text-title-md text-light-on-surface">{secondary.book.title}</h3>

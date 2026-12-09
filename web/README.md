@@ -38,5 +38,14 @@ Demo login: `abena@folio.test` / `folio-demo` (other seeded users: kwame, akosua
 - [x] Phase 0: scaffold, schema, seed, theme tokens, app shell
 - [x] Auth: sign up, sign in, sign out, route protection
 - [x] Home dashboard on real data
-- [ ] Library + uploads (S3/R2 presigned), reader (epub.js / pdf.js), rooms CRUD — Phase 1 remainder
+- [x] Rooms: directory, create (with first book + email invites), room page tabs, join / request access / approve / leave, add book
+- [x] Library: My Library (filters, collections), public catalog, book page, EPUB/PDF upload with metadata + cover extraction
+- [x] Reader: epub.js / pdf.js, themes & font prefs saved to your account, progress + reading sessions, private notes or room highlights from a selection
+- [ ] Onboarding interest picker; S3/R2 in production (set the `S3_*` env vars — local disk is used otherwise)
 - [ ] Social, notifications & moderation, competitions — Phases 2–4
+
+## Storage
+
+`src/server/storage.ts` picks a driver at startup: **S3/R2** when `S3_BUCKET`, `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`
+are set, otherwise **local disk** under `web/storage/` (git-ignored). Files are always private and are served through
+`/api/books/:id/file|cover`, which checks `canReadBookFile` first (S3 responses are 5-minute signed redirects).
