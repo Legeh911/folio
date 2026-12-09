@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: folio
+      POSTGRES_PASSWORD: folio
+      POSTGRES_DB: folio
+    ports:
+      - "5433:5432"
+    volumes:
+      - folio-db:/var/lib/postgresql/data
+volumes:
+  folio-db:
