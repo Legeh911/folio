@@ -1,13 +1,13 @@
 # Folio — web app
 
-Next.js 15 (App Router) + TypeScript + Postgres (Prisma) + Auth.js. Replaces the static pages at the repo root, which stay as the design reference until every page is ported.
+Next.js 16 (App Router) + TypeScript + Postgres (Prisma) + Auth.js. Replaces the static pages at the repo root, which stay as the design reference until every page is ported.
 
 ## Setup
 
 ```bash
 cd web
 npm install
-cp .env.example .env            # then set AUTH_SECRET (npx auth secret) and DATABASE_URL
+npm run setup                   # creates .env with a random AUTH_SECRET (required — sign-in fails without it)
 docker compose up -d            # or point DATABASE_URL at any Postgres
 npm run db:migrate              # apply migrations
 npm run db:seed                 # demo data from the original mockups
