@@ -1,6 +1,5 @@
 "use server";
 
-import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -8,6 +7,8 @@ import { db } from "../db";
 import { requireUserId } from "../auth";
 import { canManageMembers, getMembership, ForbiddenError } from "../permissions";
 import { notify } from "../notify";
+import { inviteByEmail } from "../invites";
+import { publish } from "../realtime";
 
 export type FormState = { error?: string; ok?: string } | undefined;
 
@@ -60,20 +61,7 @@ export async function createRoomAction(_prev: FormState, form: FormData): Promis
     },
   });
 
-  if (emails.length) {
-    const existing = await db.user.findMany({ where: { email: { in: emails } }, select: { id: true, email: true } });
-    await db.roomInvite.createMany({
-      data: emails.map((email) => ({
-        roomId: room.id,
-        email,
-        token: randomBytes(24).toString("base64url"),
-        invitedById: userId,
-        expiresAt: new Date(Date.now() + 14 * 86_400_000),
-      })),
-    });
-    // Users who already have accounts get an in-app notification; email delivery comes in Phase 3.
-    await notify(existing.map((u) => u.id), "ROOM_INVITE", { roomSlug: room.slug, roomName: room.name, text: `You were invited to join ${room.name}.` });
-  }
+  if (emails.length) await inviteByEmail(room.id, emails, userId);
 
   redirect(`/rooms/${room.slug}`);
 }
@@ -88,7 +76,7 @@ export async function joinRoomAction(roomId: string) {
   // An outstanding invite to this user's email lets them skip approval.
   const user = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { email: true, name: true } });
   const invite = await db.roomInvite.findFirst({
-    where: { roomId, email: user.email, acceptedAt: null, expiresAt: { gt: new Date() } },
+    where: { roomId, email: user.email, acceptedAt: null, declinedAt: null, revokedAt: null, expiresAt: { gt: new Date() } },
   });
   const needsApproval = !invite && (room.visibility === "PRIVATE" || room.requiresApproval);
   const status = needsApproval ? "PENDING" : "ACTIVE";
@@ -98,20 +86,20 @@ export async function joinRoomAction(roomId: string) {
     create: { roomId, userId, status },
     update: { status },
   });
-  if (invite) await db.roomInvite.update({ where: { id: invite.id }, data: { acceptedAt: new Date() } });
+  if (invite) await db.roomInvite.update({ where: { id: invite.id }, data: { acceptedAt: new Date(), uses: { increment: 1 } } });
 
   if (needsApproval) {
     const admins = await db.roomMember.findMany({
       where: { roomId, status: "ACTIVE", role: { in: ["OWNER", "ADMIN"] } },
       select: { userId: true },
     });
-    await db.notification.createMany({
-      data: admins.map((a) => ({
-        userId: a.userId,
-        type: "JOIN_REQUEST",
-        payload: { roomSlug: room.slug, text: `${user.name} asked to join ${room.name}.` },
-      })),
+    await notify(admins.map((a) => a.userId), "JOIN_REQUEST", { href: `/rooms/${room.slug}/members`, text: `${user.name} asked to join ${room.name}.` }, {
+      actorId: userId,
+      email: { subject: `Join request for ${room.name}`, text: `${user.name} asked to join ${room.name}.`, href: `/rooms/${room.slug}/members`, cta: "Review request" },
     });
+  } else {
+    await publish({ type: "membership", userIds: [userId] });
+    await publish({ type: "room", roomId, actorId: userId });
   }
   revalidatePath("/rooms");
   revalidatePath(`/rooms/${room.slug}`);
@@ -124,6 +112,7 @@ export async function leaveRoomAction(roomId: string) {
   if (!member) return;
   if (member.role === "OWNER") return { error: "Owners can't leave their own room. Transfer ownership first." };
   await db.roomMember.delete({ where: { roomId_userId: { roomId, userId } } });
+  await publish({ type: "membership", userIds: [userId] });
   revalidatePath("/rooms");
   redirect("/rooms");
 }
@@ -137,13 +126,15 @@ export async function decideJoinRequestAction(roomId: string, targetUserId: stri
   const room = await db.room.findUniqueOrThrow({ where: { id: roomId }, select: { slug: true, name: true } });
   if (approve) {
     await db.roomMember.update({ where: { roomId_userId: { roomId, userId: targetUserId } }, data: { status: "ACTIVE" } });
-    await db.notification.create({
-      data: { userId: targetUserId, type: "JOIN_APPROVED", payload: { roomSlug: room.slug, text: `You're in! Welcome to ${room.name}.` } },
+    await notify([targetUserId], "JOIN_APPROVED", { roomSlug: room.slug, text: `You're in! Welcome to ${room.name}.` }, {
+      actorId: userId,
+      email: { subject: `You're in: ${room.name}`, text: `Your request to join ${room.name} was approved.`, href: `/rooms/${room.slug}`, cta: "Open the room" },
     });
   } else {
     await db.roomMember.delete({ where: { roomId_userId: { roomId, userId: targetUserId } } });
   }
-  revalidatePath(`/rooms/${room.slug}`);
+  await publish({ type: "membership", userIds: [targetUserId] });
+  revalidatePath(`/rooms/${room.slug}`, "layout");
 }
 
 /** Any active member can add a book from their own shelf to the room's collection. */

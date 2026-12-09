@@ -18,7 +18,7 @@ function Field(props: { id: string; label: string; name: string; type: string; p
   );
 }
 
-export function AuthCard({ initialMode = "signup" }: { initialMode?: "signup" | "signin" }) {
+export function AuthCard({ initialMode = "signup", next }: { initialMode?: "signup" | "signin"; next?: string }) {
   const [mode, setMode] = useState(initialMode);
   const [signUpState, signUp, signingUp] = useActionState<AuthState, FormData>(signUpAction, undefined);
   const [signInState, signIn, signingIn] = useActionState<AuthState, FormData>(
@@ -58,6 +58,7 @@ export function AuthCard({ initialMode = "signup" }: { initialMode?: "signup" | 
 
       {mode === "signup" ? (
         <form action={signUp} className="flex flex-col gap-4">
+          {next && <input type="hidden" name="next" value={next} />}
           <Field id="signup-name" name="name" label="Full name" type="text" placeholder="Abena Mensah" autoComplete="name" />
           <Field id="signup-email" name="email" label="Email address" type="email" placeholder="abena@example.com" autoComplete="email" />
           <Field id="signup-password" name="password" label="Password" type="password" placeholder="At least 8 characters" autoComplete="new-password" />
@@ -67,6 +68,7 @@ export function AuthCard({ initialMode = "signup" }: { initialMode?: "signup" | 
         </form>
       ) : (
         <form action={signIn} className="flex flex-col gap-4">
+          {next && <input type="hidden" name="next" value={next} />}
           <Field id="signin-email" name="email" label="Email address" type="email" placeholder="abena@example.com" autoComplete="email" />
           <Field id="signin-password" name="password" label="Password" type="password" placeholder="Enter your password" autoComplete="current-password" />
           <button type="submit" disabled={signingIn} className={submit}>

@@ -41,7 +41,7 @@ export async function getHomeDashboard(userId: string) {
             _count: {
               select: {
                 members: { where: { status: "ACTIVE" } },
-                annotations: { where: { visibility: "ROOM", createdAt: { gte: lastWeek }, userId: { not: userId } } },
+                annotations: { where: { visibility: "ROOM", hidden: false, createdAt: { gte: lastWeek }, userId: { not: userId } } },
               },
             },
             books: { where: { shelf: "CURRENT" }, take: 1, select: { book: { select: { title: true } } } },

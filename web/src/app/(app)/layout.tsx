@@ -5,6 +5,7 @@ import { signOutAction } from "@/server/actions/auth";
 import { Brand } from "@/components/Brand";
 import { NavLinks } from "@/components/NavLinks";
 import { Avatar } from "@/components/Avatar";
+import { LiveUpdates } from "@/components/LiveUpdates";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const userId = await requireUserId();
@@ -69,6 +70,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </div>
         </header>
         {children}
+        <LiveUpdates />
       </div>
     </div>
   );

@@ -46,6 +46,11 @@ export function canChangeRole(actor: Pick<RoomMember, "role" | "status">, target
   return true;
 }
 
+/** Admins/owners can remove members ranked strictly below them; nobody removes the owner. */
+export function canRemoveMember(actor: Pick<RoomMember, "role" | "status">, target: Pick<RoomMember, "role">) {
+  return hasRole(actor, "ADMIN") && target.role !== "OWNER" && RANK[actor.role] > RANK[target.role];
+}
+
 /**
  * Prisma `where` fragment for annotations the viewer may see:
  * their own (private or shared), plus ROOM annotations in rooms where they are an active member,
@@ -57,6 +62,7 @@ export function visibleAnnotationsWhere(viewerId: string): Prisma.AnnotationWher
       { userId: viewerId },
       {
         visibility: "ROOM",
+        hidden: false,
         room: {
           OR: [
             { visibility: "PUBLIC" },
@@ -102,8 +108,8 @@ export async function canParticipate(roomId: string, userId: string) {
  */
 export async function roomOfTarget(type: "ANNOTATION" | "THREAD" | "COMMENT", id: string): Promise<string | null> {
   if (type === "ANNOTATION") {
-    const a = await db.annotation.findUnique({ where: { id }, select: { visibility: true, roomId: true } });
-    return a?.visibility === "ROOM" ? a.roomId : null;
+    const a = await db.annotation.findUnique({ where: { id }, select: { visibility: true, roomId: true, hidden: true } });
+    return a?.visibility === "ROOM" && !a.hidden ? a.roomId : null;
   }
   if (type === "THREAD") {
     const t = await db.thread.findUnique({ where: { id }, select: { roomId: true, hidden: true } });
@@ -111,11 +117,11 @@ export async function roomOfTarget(type: "ANNOTATION" | "THREAD" | "COMMENT", id
   }
   const c = await db.comment.findUnique({
     where: { id },
-    select: { hidden: true, thread: { select: { roomId: true, hidden: true } }, annotation: { select: { roomId: true, visibility: true } } },
+    select: { hidden: true, thread: { select: { roomId: true, hidden: true } }, annotation: { select: { roomId: true, visibility: true, hidden: true } } },
   });
   if (!c || c.hidden) return null;
   if (c.thread) return c.thread.hidden ? null : c.thread.roomId;
-  return c.annotation?.visibility === "ROOM" ? c.annotation.roomId : null;
+  return c.annotation?.visibility === "ROOM" && !c.annotation.hidden ? c.annotation.roomId : null;
 }
 
 export class ForbiddenError extends Error {

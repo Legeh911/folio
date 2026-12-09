@@ -19,7 +19,7 @@ export const roomCardSelect = (viewerId: string) =>
     _count: {
       select: {
         members: { where: { status: "ACTIVE" } },
-        annotations: { where: { visibility: "ROOM", createdAt: { gte: lastWeek() } } },
+        annotations: { where: { visibility: "ROOM", hidden: false, createdAt: { gte: lastWeek() } } },
       },
     },
   }) satisfies Prisma.RoomSelect;
@@ -65,7 +65,7 @@ export async function getRoomPage(slug: string, viewerId: string) {
         addedBy: { select: { name: true } },
         book: {
           include: {
-            _count: { select: { shelvedBy: true, annotations: { where: { roomId: room.id, visibility: "ROOM" } } } },
+            _count: { select: { shelvedBy: true, annotations: { where: { roomId: room.id, visibility: "ROOM", hidden: false } } } },
             shelvedBy: { where: { userId: viewerId }, select: { id: true, progressPct: true } },
           },
         },
@@ -79,7 +79,7 @@ export async function getRoomPage(slug: string, viewerId: string) {
     }),
     db.annotation.findMany({
       // visibleAnnotationsWhere guarantees no one else's private notes can leak into the room feed
-      where: { AND: [visibleAnnotationsWhere(viewerId), { roomId: room.id, visibility: "ROOM" }] },
+      where: { AND: [visibleAnnotationsWhere(viewerId), { roomId: room.id, visibility: "ROOM", hidden: false }] },
       orderBy: { createdAt: "desc" },
       take: 30,
       include: { user: { select: { name: true, image: true } }, book: { select: { title: true } }, _count: { select: { comments: true } } },

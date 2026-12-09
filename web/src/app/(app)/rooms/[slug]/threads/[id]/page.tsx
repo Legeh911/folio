@@ -7,6 +7,7 @@ import { getComments, getLikes } from "@/server/queries/discussions";
 import { Avatar } from "@/components/Avatar";
 import { Comments } from "@/components/Comments";
 import { LikeButton } from "@/components/LikeButton";
+import { ReportButton } from "@/components/ReportButton";
 import { ReplyForm } from "@/components/ReplyForm";
 import { card, chip, muted } from "@/components/ui";
 import { plural, timeAgo } from "@/lib/format";
@@ -54,6 +55,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ slug: s
         <div className="flex items-center gap-4 pt-2 border-t border-light-outline-variant/40">
           <LikeButton type="THREAD" id={id} count={tl.count} mine={tl.mine} disabled={!canPost} />
           <span className={muted}>{plural(replyCount, "reply", "replies")}</span>
+          {canPost && thread.authorId !== userId && <span className="ml-auto"><ReportButton type="THREAD" id={id} /></span>}
         </div>
       </article>
 

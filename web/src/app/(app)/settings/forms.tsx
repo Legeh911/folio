@@ -53,6 +53,7 @@ export function PreferencesForm({ settings }: { settings: UserSettings }) {
         <Toggle name="notifyInvites" title="Room invitations" checked={n.invites !== false} />
         <Toggle name="notifyReplies" title="Comments & replies on my threads" checked={n.replies !== false} />
         <Toggle name="notifyHighlights" title="New shared highlights in joined rooms" checked={n.highlights !== false} />
+        <Toggle name="notifyEmail" title="Also email me these notifications" desc="Sent to your account email address." checked={n.email === true} />
       </fieldset>
       <fieldset className="flex flex-col gap-3">
         <legend className="font-title text-title-lg text-light-on-surface mb-1">Accessibility & reader defaults</legend>

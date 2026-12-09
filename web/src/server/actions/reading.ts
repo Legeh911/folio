@@ -5,6 +5,7 @@ import { z } from "zod";
 import { db } from "../db";
 import { requireUserId } from "../auth";
 import { getMembership } from "../permissions";
+import { publish } from "../realtime";
 
 async function ownUserBook(userId: string, userBookId: string) {
   const ub = await db.userBook.findUnique({ where: { id: userBookId }, include: { book: { select: { id: true, pageCount: true } } } });
@@ -86,6 +87,7 @@ export async function createAnnotationAction(userBookId: string, input: z.input<
     },
     select: { id: true, locator: true, quote: true, note: true, page: true, visibility: true, roomId: true },
   });
+  if (annotation.roomId) await publish({ type: "room", roomId: annotation.roomId, actorId: userId });
   revalidatePath(`/books/${ub.bookId}`);
   return { annotation };
 }

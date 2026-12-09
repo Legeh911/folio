@@ -36,7 +36,7 @@ export default async function DiscussionsPage() {
       include: { author: { select: { name: true, image: true, handle: true } }, room: { select: { slug: true, name: true } }, book: { select: { title: true } }, _count: { select: { comments: true } } },
     }),
     db.annotation.findMany({
-      where: { visibility: "ROOM", ...inMyRooms },
+      where: { visibility: "ROOM", hidden: false, ...inMyRooms },
       orderBy: { createdAt: "desc" },
       take: 15,
       include: {

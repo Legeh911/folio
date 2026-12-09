@@ -7,6 +7,7 @@ import { getComments, getLikes } from "@/server/queries/discussions";
 import { Avatar } from "@/components/Avatar";
 import { Comments } from "@/components/Comments";
 import { LikeButton } from "@/components/LikeButton";
+import { ReportButton } from "@/components/ReportButton";
 import { ReplyForm } from "@/components/ReplyForm";
 import { card, muted } from "@/components/ui";
 import { timeAgo } from "@/lib/format";
@@ -49,7 +50,10 @@ export default async function HighlightPage({ params }: { params: Promise<{ slug
         </header>
         <blockquote className="font-headline text-headline-sm text-light-on-surface border-l-4 border-accent pl-4">“{h.quote}”</blockquote>
         {h.note && <p className="font-body text-body-lg text-light-on-surface whitespace-pre-wrap">{h.note}</p>}
-        <div className="pt-2 border-t border-light-outline-variant/40"><LikeButton type="ANNOTATION" id={id} count={l.count} mine={l.mine} disabled={!canPost} /></div>
+        <div className="flex items-center gap-4 pt-2 border-t border-light-outline-variant/40">
+          <LikeButton type="ANNOTATION" id={id} count={l.count} mine={l.mine} disabled={!canPost} />
+          {canPost && h.userId !== userId && <span className="ml-auto"><ReportButton type="ANNOTATION" id={id} /></span>}
+        </div>
       </article>
       <section className={`${card} p-6 flex flex-col gap-5`} aria-label="Replies">
         {comments.length === 0 && <p className={muted}>No replies yet.</p>}

@@ -5,6 +5,7 @@ import { AuthError } from "next-auth";
 import { z } from "zod";
 import { db } from "../db";
 import { signIn, signOut } from "../auth";
+import { safeNext } from "@/lib/urls";
 
 export type AuthState = { error?: string } | undefined;
 
@@ -33,10 +34,13 @@ export async function signUpAction(_prev: AuthState, form: FormData): Promise<Au
   await db.user.create({
     data: { name, email, handle: await uniqueHandle(name), passwordHash: await hash(password) },
   });
-  return signInAction(undefined, form, "/welcome");
+  // Invited visitors go straight back to their invitation; everyone else picks interests first.
+  return signInAction(undefined, form, form.get("next") ? safeNext(form.get("next"), "/welcome") : "/welcome");
 }
 
-export async function signInAction(_prev: AuthState, form: FormData, redirectTo = "/home"): Promise<AuthState> {
+export async function signInAction(_prev: AuthState, form: FormData, redirectTo?: string): Promise<AuthState> {
+  // Arguments to server actions are client-controlled — never redirect off-site.
+  redirectTo = safeNext(redirectTo ?? form.get("next"));
   try {
     await signIn("credentials", {
       email: form.get("email"),

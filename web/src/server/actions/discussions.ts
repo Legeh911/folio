@@ -7,6 +7,7 @@ import { db } from "../db";
 import { requireUserId } from "../auth";
 import { canParticipate, roomOfTarget } from "../permissions";
 import { notify } from "../notify";
+import { publish } from "../realtime";
 
 type Result = { error?: string } | undefined;
 
@@ -31,6 +32,7 @@ export async function createThreadAction(_prev: Result, form: FormData): Promise
     data: { roomId, authorId: userId, title, body: body || null, bookId: bookId || null, chapter: chapter || null },
     select: { id: true, room: { select: { slug: true } } },
   });
+  await publish({ type: "room", roomId, actorId: userId });
   redirect(`/rooms/${thread.room.slug}/threads/${thread.id}`);
 }
 
@@ -82,7 +84,12 @@ export async function addCommentAction(target: { type: "THREAD" | "ANNOTATION"; 
   if (parentId) recipients.add((await db.comment.findUniqueOrThrow({ where: { id: parentId }, select: { authorId: true } })).authorId);
   recipients.delete(userId);
   const href = target.type === "THREAD" ? `/rooms/${room.slug}/threads/${target.id}` : `/rooms/${room.slug}?tab=highlights#h-${target.id}`;
-  await notify([...recipients], "REPLY", { actorName: comment.author.name, href, text: `${comment.author.name} replied in ${room.name}.` });
+  const text = `${comment.author.name} replied in ${room.name}.`;
+  await notify([...recipients], "REPLY", { actorName: comment.author.name, href, text }, {
+    actorId: userId,
+    email: { subject: text, text: `${comment.author.name}: “${parsed.data.body.slice(0, 280)}”`, href, cta: "View the conversation" },
+  });
+  await publish({ type: "room", roomId, actorId: userId });
 
   revalidatePath(`/rooms/${room.slug}`, "layout");
   revalidatePath("/discussions");
@@ -98,6 +105,7 @@ export async function toggleReactionAction(type: "ANNOTATION" | "THREAD" | "COMM
   if (await db.reaction.findUnique({ where: key })) await db.reaction.delete({ where: key });
   else await db.reaction.create({ data: { userId, targetType: type, targetId } });
   const room = await db.room.findUniqueOrThrow({ where: { id: roomId }, select: { slug: true } });
+  await publish({ type: "room", roomId, actorId: userId });
   revalidatePath(`/rooms/${room.slug}`, "layout");
   revalidatePath("/discussions");
 }

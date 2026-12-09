@@ -51,7 +51,7 @@ const settingsSchema = z.object({
   reduceMotion: z.boolean(),
   privateNotesDefault: z.boolean(),
   showActivity: z.boolean(),
-  notify: z.object({ invites: z.boolean(), replies: z.boolean(), highlights: z.boolean() }),
+  notify: z.object({ invites: z.boolean(), replies: z.boolean(), highlights: z.boolean(), email: z.boolean() }),
 });
 
 export async function updateSettingsAction(_prev: { error?: string; ok?: boolean } | undefined, form: FormData) {
@@ -62,7 +62,7 @@ export async function updateSettingsAction(_prev: { error?: string; ok?: boolean
     reduceMotion: on("reduceMotion"),
     privateNotesDefault: on("privateNotesDefault"),
     showActivity: on("showActivity"),
-    notify: { invites: on("notifyInvites"), replies: on("notifyReplies"), highlights: on("notifyHighlights") },
+    notify: { invites: on("notifyInvites"), replies: on("notifyReplies"), highlights: on("notifyHighlights"), email: on("notifyEmail") },
   });
   if (!parsed.success) return { error: "Some settings were invalid." };
   const user = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { settings: true } });

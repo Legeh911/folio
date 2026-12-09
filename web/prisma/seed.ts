@@ -146,7 +146,7 @@ async function main() {
       body: "Yes! She stops translating everyday references for an outside audience and writes directly from inside the room." },
   });
 
-  await db.thread.create({
+  const voiceThread = await db.thread.create({
     data: { roomId: panAf.id, bookId: americanah.id, chapter: "14", authorId: kwame.id, lastReplyAt: hoursAgo(0.4),
       title: "How does Ifemelu’s voice shift once she returns to Accra?",
       body: "Notice how her tone changes the moment she lands back in Accra—less explanatory, more observational. Did anyone else feel that shift in Chapter 14?" },
@@ -154,6 +154,16 @@ async function main() {
   await db.thread.create({
     data: { roomId: tech.id, bookId: lean.id, chapter: "4", authorId: akosua.id, lastReplyAt: hoursAgo(2),
       title: "How are teams in West Africa running validated learning sprints when distribution channels are still relationship-led?" },
+  });
+
+  // One reported reply so the moderation queue has something in it.
+  const spoiler = await db.comment.create({
+    data: { threadId: voiceThread.id, authorId: efua.id, createdAt: hoursAgo(0.3),
+      body: "Wait until Ch. 22 — once she and Obinze finally reunite, the whole return makes sense." },
+  });
+  await db.flag.create({
+    data: { roomId: panAf.id, targetType: "COMMENT", targetId: spoiler.id, reporterId: akosua.id, createdAt: hoursAgo(0.2),
+      reason: "Contains unspoilered ending details from Ch. 22 while most of the room is on Ch. 14." },
   });
 
   await db.review.create({ data: { userId: efua.id, bookId: americanah.id, rating: 5, body: "Witty, unsparing, and deeply rewarding to read alongside a discussion room." } });

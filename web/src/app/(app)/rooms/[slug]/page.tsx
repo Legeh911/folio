@@ -3,11 +3,13 @@ import { coverSrc } from "@/lib/urls";
 import { notFound } from "next/navigation";
 import { requireUserId } from "@/server/auth";
 import { getRoomPage } from "@/server/queries/rooms";
+import { canModerate } from "@/server/permissions";
 import { decideJoinRequestAction, leaveRoomAction } from "@/server/actions/rooms";
 import { ActionButton } from "@/components/ActionButton";
 import { AddBookToRoom } from "@/components/AddBookToRoom";
 import { JoinButton } from "@/components/JoinButton";
 import { LikeButton } from "@/components/LikeButton";
+import { ReportButton } from "@/components/ReportButton";
 import { NewThreadForm } from "@/components/NewThreadForm";
 import { getLikes } from "@/server/queries/discussions";
 import { Avatar, Cover } from "@/components/Avatar";
@@ -67,6 +69,12 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
             <span className={chip}>Request pending</span>
           ) : (
             <JoinButton roomId={room.id} needsApproval={needsApproval} className={primaryBtn} />
+          )}
+          {canModerate(membership) && (
+            <Link href={`/rooms/${slug}/members`} className={secondaryBtn}>
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+              Manage members
+            </Link>
           )}
         </div>
       </section>
@@ -182,6 +190,7 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
                   {h.note && <p className="font-body text-body-md text-light-on-surface-variant">{h.note}</p>}
                   <footer className="flex items-center gap-4">
                     <LikeButton type="ANNOTATION" id={h.id} count={highlightLikes.get(h.id)?.count ?? 0} mine={!!highlightLikes.get(h.id)?.mine} disabled={!isMember} />
+                    {isMember && h.userId !== userId && <ReportButton type="ANNOTATION" id={h.id} />}
                     <Link href={`/rooms/${slug}/highlights/${h.id}`} className="font-label text-label-sm text-light-primary hover:underline">
                       {h._count.comments ? plural(h._count.comments, "reply", "replies") : "Discuss"}
                     </Link>

@@ -26,7 +26,7 @@ export default async function BookPage({ params, searchParams }: { params: Promi
     db.book.findUniqueOrThrow({ where: { id } }),
     db.userBook.findUnique({ where: { userId_bookId: { userId, bookId: id } } }),
     db.annotation.findMany({
-      where: { AND: [visibleAnnotationsWhere(userId), { bookId: id, visibility: "ROOM" }] },
+      where: { AND: [visibleAnnotationsWhere(userId), { bookId: id, visibility: "ROOM", hidden: false }] },
       orderBy: { createdAt: "desc" },
       take: 30,
       include: { user: { select: { name: true, image: true } }, room: { select: { name: true, slug: true } }, _count: { select: { comments: true } } },

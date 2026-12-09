@@ -4,6 +4,7 @@ import { auth } from "@/server/auth";
 import { db } from "@/server/db";
 import { AuthCard } from "@/components/AuthCard";
 import { Brand } from "@/components/Brand";
+import { safeNext } from "@/lib/urls";
 
 const INTERESTS = ["African Literature", "Technology", "Business", "Fiction", "Faith", "Personal Development", "History & Essays"];
 
@@ -13,8 +14,10 @@ const PILLARS = [
   { icon: "forum", title: "Reading Rooms", body: "Public clubs and private circles organized by book." },
 ];
 
-export default async function Landing() {
-  if ((await auth())?.user) redirect("/home");
+export default async function Landing({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  const raw = (await searchParams).next;
+  const next = raw ? safeNext(raw) : undefined;
+  if ((await auth())?.user) redirect(next ?? "/home");
 
   const rooms = await db.room.findMany({
     where: { visibility: "PUBLIC" },
@@ -65,7 +68,7 @@ export default async function Landing() {
               ))}
             </div>
           </div>
-          <AuthCard />
+          <AuthCard next={next} initialMode={next && !next.startsWith("/invite/") ? "signin" : "signup"} />
         </section>
 
         <section id="interests" aria-labelledby="interests-heading" className="bg-light-surface-container-lowest rounded-md p-6 md:p-8 flex flex-col gap-6 shadow-sm">

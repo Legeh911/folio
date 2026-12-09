@@ -6,7 +6,7 @@ export type UserSettings = {
   reduceMotion?: boolean;
   privateNotesDefault?: boolean;
   showActivity?: boolean;
-  notify?: { invites?: boolean; replies?: boolean; highlights?: boolean };
+  notify?: { invites?: boolean; replies?: boolean; highlights?: boolean; email?: boolean };
   reader?: { theme?: "light" | "warm" | "dark"; fontSize?: number; serif?: boolean };
 };
 export const readSettings = (s: unknown): UserSettings => (s && typeof s === "object" ? (s as UserSettings) : {});
@@ -35,14 +35,14 @@ export async function getProfile(handle: string, viewerId: string) {
             book: {
               select: {
                 id: true, title: true, author: true, coverKey: true,
-                _count: { select: { annotations: { where: { userId: user.id, visibility: "ROOM" } } } },
+                _count: { select: { annotations: { where: { userId: user.id, visibility: "ROOM", hidden: false } } } },
               },
             },
           },
         }),
         // Only highlights in rooms the *viewer* can see — never private notes.
         db.annotation.findMany({
-          where: { AND: [visibleAnnotationsWhere(viewerId), { userId: user.id, visibility: "ROOM" }] },
+          where: { AND: [visibleAnnotationsWhere(viewerId), { userId: user.id, visibility: "ROOM", hidden: false }] },
           orderBy: { createdAt: "desc" },
           take: 8,
           select: { id: true, quote: true, createdAt: true, chapter: true, book: { select: { title: true } }, room: { select: { slug: true, name: true } } },

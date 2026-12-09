@@ -6,6 +6,7 @@ import { ActionButton } from "./ActionButton";
 import { Avatar } from "./Avatar";
 import { LikeButton } from "./LikeButton";
 import { ReplyForm } from "./ReplyForm";
+import { ReportButton } from "./ReportButton";
 
 type Target = { type: "THREAD" | "ANNOTATION"; id: string };
 type CommentView = Pick<CommentData, "id" | "body" | "hidden" | "createdAt" | "authorId" | "author">;
@@ -22,7 +23,7 @@ function One({ c, likes, viewerId, canPost, target, parentId }: {
           <Link href={`/u/${c.author.handle}`} className="font-title text-title-sm text-light-on-surface hover:underline">{c.author.name}</Link>
           <span className="text-light-on-surface-variant"> · {timeAgo(c.createdAt)}</span>
         </p>
-        <p className={`font-body text-body-md whitespace-pre-wrap ${c.hidden ? "italic text-light-on-surface-variant" : "text-light-on-surface"}`}>{c.hidden ? "[deleted]" : c.body}</p>
+        <p className={`font-body text-body-md whitespace-pre-wrap ${c.hidden ? "italic text-light-on-surface-variant" : "text-light-on-surface"}`}>{c.hidden ? (c.body === "[deleted]" ? "[deleted]" : "[removed by a moderator]") : c.body}</p>
         {!c.hidden && (
           <div className="flex items-center gap-4">
             <LikeButton type="COMMENT" id={c.id} count={l.count} mine={l.mine} disabled={!canPost} />
@@ -30,6 +31,7 @@ function One({ c, likes, viewerId, canPost, target, parentId }: {
             {c.authorId === viewerId && (
               <ActionButton action={deleteCommentAction.bind(null, c.id)} confirm="Delete this reply?" className="font-label text-label-sm text-light-on-surface-variant hover:text-light-error">Delete</ActionButton>
             )}
+            {canPost && c.authorId !== viewerId && <ReportButton type="COMMENT" id={c.id} />}
           </div>
         )}
       </div>

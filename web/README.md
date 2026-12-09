@@ -45,7 +45,10 @@ Demo login: `abena@folio.test` / `folio-demo` (other seeded users: kwame, akosua
 - [x] Phase 2 social: chapter threads, replies (one level of nesting), likes, highlight conversations, reviews,
       follows, profiles with public activity, Discover, search, Discussions feed, settings (profile, interests,
       privacy, notification prefs, reader defaults, account deletion)
-- [ ] Phase 3: realtime updates, email delivery, moderation tools (roles, flags), invite accept flow
+- [x] Phase 3: invitations (email + shareable link, accept/decline at `/invite/[token]`, sign-in returns you there),
+      members & moderation page (`/rooms/[slug]/members`: roles, remove, transfer ownership, join requests, room settings),
+      reporting threads/replies/highlights with a hide/dismiss/restore queue, live updates over SSE (Postgres LISTEN/NOTIFY),
+      notification emails via Resend (`RESEND_API_KEY`; logged to the console when unset, opt-in under Settings)
 - [ ] Phase 4: competitions
 - [ ] Production: set the `S3_*` env vars for S3/R2 (local disk is used otherwise)
 

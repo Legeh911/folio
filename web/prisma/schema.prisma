@@ -211,6 +211,8 @@ model Annotation {
   chapter    String?
   quote      String
   note       String?
+  /// set by moderators; hidden highlights disappear from the room (the author still sees it as their own note)
+  hidden     Boolean              @default(false)
   createdAt  DateTime             @default(now())
   user       User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
   book       Book                 @relation(fields: [bookId], references: [id], onDelete: Cascade)
@@ -282,6 +284,7 @@ model Room {
   threads     Thread[]
   seasons     Season[]
   challenges  Challenge[]
+  flags       Flag[]
 }
 
 model RoomMember {
@@ -310,6 +313,7 @@ model RoomBook {
   @@id([roomId, bookId])
 }
 
+/// email set = personal invite (single use). email null = shareable invite link (reusable until expiry/revocation).
 model RoomInvite {
   id          String    @id @default(cuid())
   roomId      String
@@ -318,6 +322,9 @@ model RoomInvite {
   invitedById String
   expiresAt   DateTime
   acceptedAt  DateTime?
+  declinedAt  DateTime?
+  revokedAt   DateTime?
+  uses        Int       @default(0)
   createdAt   DateTime  @default(now())
   room        Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
   invitedBy   User      @relation(fields: [invitedById], references: [id], onDelete: Cascade)
@@ -389,16 +396,20 @@ enum FlagStatus {
 }
 
 model Flag {
-  id         String     @id @default(cuid())
-  roomId     String
-  targetType TargetType
-  targetId   String
-  reason     String
-  reporterId String
-  status     FlagStatus @default(OPEN)
-  createdAt  DateTime   @default(now())
-  reporter   User       @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  id           String     @id @default(cuid())
+  roomId       String
+  targetType   TargetType
+  targetId     String
+  reason       String
+  reporterId   String
+  status       FlagStatus @default(OPEN)
+  createdAt    DateTime   @default(now())
+  resolvedById String?
+  resolvedAt   DateTime?
+  reporter     User       @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  room         Room       @relation(fields: [roomId], references: [id], onDelete: Cascade)
 
+  @@unique([reporterId, targetType, targetId])
   @@index([roomId, status])
 }
 
