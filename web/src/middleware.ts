@@ -1,0 +1,15 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+// Cheap edge check: bounce visitors without a session cookie away from app pages.
+// The real check happens server-side in requireUserId().
+const APP_PREFIXES = ["/home", "/discover", "/library", "/books", "/read", "/rooms", "/discussions", "/u", "/settings"];
+
+export function middleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  if (!APP_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"))) return NextResponse.next();
+  const hasSession =
+    req.cookies.has("authjs.session-token") || req.cookies.has("__Secure-authjs.session-token");
+  return hasSession ? NextResponse.next() : NextResponse.redirect(new URL("/", req.url));
+}
+
+export const config = { matcher: ["/((?!api|_next|favicon.ico).*)"] };

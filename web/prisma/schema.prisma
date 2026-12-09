@@ -1,0 +1,470 @@
+// Folio data model. See docs in ../README (web) and the plan for the privacy rules.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────── Identity ─────────────
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  handle        String    @unique
+  email         String    @unique
+  emailVerified DateTime?
+  passwordHash  String?
+  image         String?
+  bio           String?
+  location      String?
+  interests     String[]
+  /// { defaultTheme, reduceMotion, privateNotesDefault, showActivity, notify: { invites, replies, highlights } }
+  settings      Json      @default("{}")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts        Account[]
+  sessions        Session[]
+  following       Follow[]              @relation("follower")
+  followers       Follow[]              @relation("followee")
+  uploads         Book[]                @relation("uploader")
+  shelf           UserBook[]
+  collections     Collection[]
+  readingSessions ReadingSession[]
+  annotations     Annotation[]
+  ownedRooms      Room[]                @relation("owner")
+  memberships     RoomMember[]
+  roomBooksAdded  RoomBook[]
+  invitesSent     RoomInvite[]
+  threads         Thread[]
+  comments        Comment[]
+  reactions       Reaction[]
+  flags           Flag[]
+  reviews         Review[]
+  notifications   Notification[]
+  challenges      Challenge[]
+  submissions     ChallengeSubmission[]
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model Follow {
+  followerId String
+  followeeId String
+  createdAt  DateTime @default(now())
+  follower   User     @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  followee   User     @relation("followee", fields: [followeeId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followeeId])
+}
+
+// ───────────── Books & reading ─────────────
+
+enum BookFormat {
+  EPUB
+  PDF
+}
+
+enum BookVisibility {
+  PUBLIC_CATALOG
+  PRIVATE_UPLOAD
+}
+
+model Book {
+  id           String         @id @default(cuid())
+  title        String
+  author       String
+  format       BookFormat
+  pageCount    Int?
+  category     String?
+  description  String?
+  coverKey     String?
+  fileKey      String?
+  visibility   BookVisibility @default(PRIVATE_UPLOAD)
+  uploadedById String?
+  createdAt    DateTime       @default(now())
+
+  uploadedBy      User?            @relation("uploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+  shelvedBy       UserBook[]
+  collectionBooks CollectionBook[]
+  readingSessions ReadingSession[]
+  annotations     Annotation[]
+  roomBooks       RoomBook[]
+  threads         Thread[]
+  reviews         Review[]
+  challenges      Challenge[]
+
+  @@index([visibility, category])
+}
+
+enum ReadingStatus {
+  NOT_STARTED
+  READING
+  COMPLETED
+}
+
+model UserBook {
+  id          String        @id @default(cuid())
+  userId      String
+  bookId      String
+  status      ReadingStatus @default(NOT_STARTED)
+  progressPct Float         @default(0)
+  /// EPUB CFI or "page:<n>" for PDFs
+  location    String?
+  currentPage Int?
+  lastReadAt  DateTime?
+  addedAt     DateTime      @default(now())
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book        Book          @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+  @@index([userId, lastReadAt])
+}
+
+model Collection {
+  id        String           @id @default(cuid())
+  userId    String
+  name      String
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  books     CollectionBook[]
+
+  @@unique([userId, name])
+}
+
+model CollectionBook {
+  collectionId String
+  bookId       String
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  book         Book       @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, bookId])
+}
+
+model ReadingSession {
+  id        String   @id @default(cuid())
+  userId    String
+  bookId    String
+  startedAt DateTime @default(now())
+  minutes   Int      @default(0)
+  pagesRead Int      @default(0)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startedAt])
+}
+
+enum AnnotationVisibility {
+  PRIVATE
+  ROOM
+}
+
+/// Private notes and shared highlights live in one table.
+/// PRIVATE rows must only ever be returned to their author (see server/permissions.ts).
+model Annotation {
+  id         String               @id @default(cuid())
+  userId     String
+  bookId     String
+  roomId     String?
+  visibility AnnotationVisibility @default(PRIVATE)
+  /// EPUB CFI range or "page:<n>"
+  locator    String
+  page       Int?
+  chapter    String?
+  quote      String
+  note       String?
+  createdAt  DateTime             @default(now())
+  user       User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book       Book                 @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  room       Room?                @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  comments   Comment[]
+  threads    Thread[]
+
+  @@index([bookId, visibility])
+  @@index([roomId, createdAt])
+  @@index([userId, bookId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  bookId    String
+  rating    Int
+  body      String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+}
+
+// ───────────── Rooms ─────────────
+
+enum RoomVisibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum RoomRole {
+  OWNER
+  ADMIN
+  MODERATOR
+  MEMBER
+}
+
+enum MemberStatus {
+  ACTIVE
+  PENDING
+  INVITED
+}
+
+enum RoomShelf {
+  CURRENT
+  NEXT
+  COMPLETED
+}
+
+model Room {
+  id                            String         @id @default(cuid())
+  slug                          String         @unique
+  name                          String
+  description                   String?
+  visibility                    RoomVisibility @default(PUBLIC)
+  requiresApproval              Boolean        @default(false)
+  moderatorsCanAssignChallenges Boolean        @default(true)
+  ownerId                       String
+  createdAt                     DateTime       @default(now())
+  updatedAt                     DateTime       @updatedAt
+
+  owner       User         @relation("owner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members     RoomMember[]
+  books       RoomBook[]
+  invites     RoomInvite[]
+  annotations Annotation[]
+  threads     Thread[]
+  seasons     Season[]
+  challenges  Challenge[]
+}
+
+model RoomMember {
+  roomId   String
+  userId   String
+  role     RoomRole     @default(MEMBER)
+  status   MemberStatus @default(ACTIVE)
+  joinedAt DateTime     @default(now())
+  room     Room         @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, userId])
+  @@index([userId, status])
+}
+
+model RoomBook {
+  roomId    String
+  bookId    String
+  addedById String
+  shelf     RoomShelf @default(NEXT)
+  addedAt   DateTime  @default(now())
+  room      Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  book      Book      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  addedBy   User      @relation(fields: [addedById], references: [id], onDelete: Cascade)
+
+  @@id([roomId, bookId])
+}
+
+model RoomInvite {
+  id          String    @id @default(cuid())
+  roomId      String
+  email       String?
+  token       String    @unique
+  invitedById String
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  room        Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  invitedBy   User      @relation(fields: [invitedById], references: [id], onDelete: Cascade)
+}
+
+// ───────────── Discussions & moderation ─────────────
+
+model Thread {
+  id           String      @id @default(cuid())
+  roomId       String
+  bookId       String?
+  annotationId String?
+  chapter      String?
+  title        String
+  body         String?
+  authorId     String
+  hidden       Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  lastReplyAt  DateTime    @default(now())
+  room         Room        @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  book         Book?       @relation(fields: [bookId], references: [id], onDelete: SetNull)
+  annotation   Annotation? @relation(fields: [annotationId], references: [id], onDelete: SetNull)
+  author       User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments     Comment[]
+
+  @@index([roomId, lastReplyAt])
+}
+
+model Comment {
+  id           String      @id @default(cuid())
+  threadId     String?
+  annotationId String?
+  parentId     String?
+  authorId     String
+  body         String
+  hidden       Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  thread       Thread?     @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  annotation   Annotation? @relation(fields: [annotationId], references: [id], onDelete: Cascade)
+  parent       Comment?    @relation("replies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies      Comment[]   @relation("replies")
+  author       User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+  @@index([annotationId, createdAt])
+}
+
+enum TargetType {
+  ANNOTATION
+  THREAD
+  COMMENT
+}
+
+model Reaction {
+  userId     String
+  targetType TargetType
+  targetId   String
+  createdAt  DateTime   @default(now())
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, targetType, targetId])
+  @@index([targetType, targetId])
+}
+
+enum FlagStatus {
+  OPEN
+  HIDDEN
+  DISMISSED
+}
+
+model Flag {
+  id         String     @id @default(cuid())
+  roomId     String
+  targetType TargetType
+  targetId   String
+  reason     String
+  reporterId String
+  status     FlagStatus @default(OPEN)
+  createdAt  DateTime   @default(now())
+  reporter   User       @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, status])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  /// ROOM_INVITE | REPLY | SHARED_HIGHLIGHT | JOIN_REQUEST | ...
+  type      String
+  payload   Json
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+}
+
+// ───────────── Competitions ─────────────
+
+enum ChallengeType {
+  PAGE_TARGET
+  PASSAGE_HUNT
+  STREAK
+}
+
+model Season {
+  id         String      @id @default(cuid())
+  roomId     String
+  number     Int
+  startsAt   DateTime
+  endsAt     DateTime
+  room       Room        @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  challenges Challenge[]
+
+  @@unique([roomId, number])
+}
+
+model Challenge {
+  id          String                @id @default(cuid())
+  roomId      String
+  seasonId    String?
+  type        ChallengeType
+  bookId      String?
+  prompt      String
+  /// PAGE_TARGET: { pages } | STREAK: { minutes, days } | PASSAGE_HUNT: { quote, page } — never sent to clients
+  answer      Json
+  points      Int
+  dueAt       DateTime
+  createdById String
+  createdAt   DateTime              @default(now())
+  room        Room                  @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  season      Season?               @relation(fields: [seasonId], references: [id], onDelete: SetNull)
+  book        Book?                 @relation(fields: [bookId], references: [id], onDelete: SetNull)
+  createdBy   User                  @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  submissions ChallengeSubmission[]
+}
+
+model ChallengeSubmission {
+  id            String    @id @default(cuid())
+  challengeId   String
+  userId        String
+  payload       Json
+  verified      Boolean   @default(false)
+  pointsAwarded Int       @default(0)
+  createdAt     DateTime  @default(now())
+  challenge     Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([challengeId, userId])
+}
