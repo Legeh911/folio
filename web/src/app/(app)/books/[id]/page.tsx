@@ -4,6 +4,7 @@ import { requireUserId } from "@/server/auth";
 import { db } from "@/server/db";
 import { canReadBookFile, visibleAnnotationsWhere, visibleRoomsWhere } from "@/server/permissions";
 import { AddToLibraryButton } from "@/components/AddToLibraryButton";
+import { ReviewForm } from "@/components/ReviewForm";
 import { Avatar, Cover } from "@/components/Avatar";
 import { card, chip, muted, pageMain, primaryBtn, secondaryBtn, tabCls } from "@/components/ui";
 import { plural, timeAgo } from "@/lib/format";
@@ -28,7 +29,7 @@ export default async function BookPage({ params, searchParams }: { params: Promi
       where: { AND: [visibleAnnotationsWhere(userId), { bookId: id, visibility: "ROOM" }] },
       orderBy: { createdAt: "desc" },
       take: 30,
-      include: { user: { select: { name: true, image: true } }, room: { select: { name: true } }, _count: { select: { comments: true } } },
+      include: { user: { select: { name: true, image: true } }, room: { select: { name: true, slug: true } }, _count: { select: { comments: true } } },
     }),
     db.annotation.findMany({ where: { bookId: id, userId, visibility: "PRIVATE" }, orderBy: [{ page: "asc" }, { createdAt: "asc" }] }),
     db.review.findMany({ where: { bookId: id }, orderBy: { createdAt: "desc" }, take: 30, include: { user: { select: { name: true, image: true, location: true } } } }),
@@ -102,7 +103,7 @@ export default async function BookPage({ params, searchParams }: { params: Promi
                   </div>
                 </header>
                 <blockquote className="font-headline text-title-lg border-l-4 border-accent pl-4">“{h.quote}”</blockquote>
-                <p className={muted}>{plural(h._count.comments, "reply", "replies")}</p>
+                {h.room && <Link href={`/rooms/${h.room.slug}/highlights/${h.id}`} className="font-label text-label-sm text-light-primary hover:underline">{h._count.comments ? plural(h._count.comments, "reply", "replies") : "Discuss"}</Link>}
               </article>
             )))}
 
@@ -121,6 +122,9 @@ export default async function BookPage({ params, searchParams }: { params: Promi
             </>
           )}
 
+          {tab === "reviews" && mine && (
+            <ReviewForm bookId={book.id} existing={reviews.find((r) => r.userId === userId)} />
+          )}
           {tab === "reviews" &&
             (reviews.length === 0 ? <p className={muted}>No reviews yet.</p> : reviews.map((r) => (
               <article key={r.id} className={`${card} p-5 flex flex-col gap-2`}>

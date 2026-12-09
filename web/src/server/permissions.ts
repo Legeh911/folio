@@ -91,6 +91,33 @@ export async function canReadBookFile(userId: string, bookId: string) {
   return count > 0;
 }
 
+/** Posting, replying and liking inside a room requires active membership (viewing a public room does not). */
+export async function canParticipate(roomId: string, userId: string) {
+  return hasRole(await getMembership(roomId, userId), "MEMBER");
+}
+
+/**
+ * Resolve the room a reply/like target lives in, or null if the target can't be interacted with.
+ * Private notes and hidden content are never valid targets.
+ */
+export async function roomOfTarget(type: "ANNOTATION" | "THREAD" | "COMMENT", id: string): Promise<string | null> {
+  if (type === "ANNOTATION") {
+    const a = await db.annotation.findUnique({ where: { id }, select: { visibility: true, roomId: true } });
+    return a?.visibility === "ROOM" ? a.roomId : null;
+  }
+  if (type === "THREAD") {
+    const t = await db.thread.findUnique({ where: { id }, select: { roomId: true, hidden: true } });
+    return t && !t.hidden ? t.roomId : null;
+  }
+  const c = await db.comment.findUnique({
+    where: { id },
+    select: { hidden: true, thread: { select: { roomId: true, hidden: true } }, annotation: { select: { roomId: true, visibility: true } } },
+  });
+  if (!c || c.hidden) return null;
+  if (c.thread) return c.thread.hidden ? null : c.thread.roomId;
+  return c.annotation?.visibility === "ROOM" ? c.annotation.roomId : null;
+}
+
 export class ForbiddenError extends Error {
   constructor(message = "You don't have permission to do that.") {
     super(message);

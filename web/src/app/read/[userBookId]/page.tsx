@@ -30,7 +30,7 @@ export default async function ReadPage({ params }: { params: Promise<{ userBookI
     db.user.findUniqueOrThrow({ where: { id: userId }, select: { settings: true } }),
   ]);
 
-  const settings = (user.settings ?? {}) as { reader?: ReaderPrefs; defaultTheme?: ReaderPrefs["theme"] };
+  const settings = (user.settings ?? {}) as { reader?: ReaderPrefs; defaultTheme?: ReaderPrefs["theme"]; privateNotesDefault?: boolean };
   const prefs: ReaderPrefs = { theme: settings.defaultTheme ?? "light", fontSize: 18, serif: true, ...settings.reader };
 
   return (
@@ -41,6 +41,7 @@ export default async function ReadPage({ params }: { params: Promise<{ userBookI
       prefs={prefs}
       annotations={annotations}
       rooms={rooms}
+      shareByDefault={settings.privateNotesDefault === false}
     />
   );
 }

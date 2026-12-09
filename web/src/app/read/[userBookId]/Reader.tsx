@@ -24,6 +24,7 @@ export function Reader(props: {
   prefs: ReaderPrefs;
   annotations: Annotation[];
   rooms: { id: string; name: string }[];
+  shareByDefault?: boolean;
 }) {
   const { userBookId, book } = props;
   const [prefs, setPrefs] = useState(props.prefs);
@@ -180,7 +181,7 @@ export function Reader(props: {
           <textarea name="note" rows={2} maxLength={5000} placeholder="Add a note (optional)" aria-label="Note"
             className="w-full rounded bg-light-surface-container-low border-none px-3 py-2 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary" />
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <select name="roomId" aria-label="Who can see this" className="rounded bg-light-surface-container-low border-none px-3 py-2 font-body text-body-sm">
+            <select name="roomId" aria-label="Who can see this" defaultValue={props.shareByDefault ? (props.rooms[0]?.id ?? "") : ""} className="rounded bg-light-surface-container-low border-none px-3 py-2 font-body text-body-sm">
               <option value="">Private — only me</option>
               {props.rooms.map((r) => <option key={r.id} value={r.id}>Share to {r.name}</option>)}
             </select>

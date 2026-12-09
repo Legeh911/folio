@@ -7,6 +7,7 @@ import { z } from "zod";
 import { db } from "../db";
 import { requireUserId } from "../auth";
 import { canManageMembers, getMembership, ForbiddenError } from "../permissions";
+import { notify } from "../notify";
 
 export type FormState = { error?: string; ok?: string } | undefined;
 
@@ -71,13 +72,7 @@ export async function createRoomAction(_prev: FormState, form: FormData): Promis
       })),
     });
     // Users who already have accounts get an in-app notification; email delivery comes in Phase 3.
-    await db.notification.createMany({
-      data: existing.map((u) => ({
-        userId: u.id,
-        type: "ROOM_INVITE",
-        payload: { roomSlug: room.slug, roomName: room.name, text: `You were invited to join ${room.name}.` },
-      })),
-    });
+    await notify(existing.map((u) => u.id), "ROOM_INVITE", { roomSlug: room.slug, roomName: room.name, text: `You were invited to join ${room.name}.` });
   }
 
   redirect(`/rooms/${room.slug}`);

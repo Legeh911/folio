@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Cheap edge check: bounce visitors without a session cookie away from app pages.
 // The real check happens server-side in requireUserId().
-const APP_PREFIXES = ["/home", "/discover", "/library", "/books", "/read", "/rooms", "/discussions", "/u", "/settings"];
+const APP_PREFIXES = ["/home", "/welcome", "/search", "/discover", "/library", "/books", "/read", "/rooms", "/discussions", "/u", "/settings"];
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

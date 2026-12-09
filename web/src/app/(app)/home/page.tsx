@@ -173,7 +173,7 @@ export default async function HomePage() {
                   </div>
                   <span className="font-mono text-mono-sm text-light-on-surface-variant">{timeAgo(t.lastReplyAt)}</span>
                 </header>
-                <p className="font-body text-body-lg text-light-on-surface">{t.title}</p>
+                <Link href={`/rooms/${t.room.slug}/threads/${t.id}`} className="font-body text-body-lg text-light-on-surface hover:underline">{t.title}</Link>
                 <footer className="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
                   <span>{plural(t._count.comments, "reply", "replies")}</span>
                   <span>{[t.chapter && `Ch. ${t.chapter}`, t.book?.title].filter(Boolean).join(" · ")}</span>

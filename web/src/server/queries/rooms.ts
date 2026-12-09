@@ -5,7 +5,7 @@ import { canManageMembers, canViewRoomContent, getMembership, visibleAnnotations
 const lastWeek = () => new Date(Date.now() - 7 * 86_400_000);
 
 /** Directory metadata only (name, description, counts) — safe to show for private rooms too. */
-const roomCardSelect = (viewerId: string) =>
+export const roomCardSelect = (viewerId: string) =>
   ({
     id: true,
     slug: true,
@@ -82,7 +82,7 @@ export async function getRoomPage(slug: string, viewerId: string) {
       where: { AND: [visibleAnnotationsWhere(viewerId), { roomId: room.id, visibility: "ROOM" }] },
       orderBy: { createdAt: "desc" },
       take: 30,
-      include: { user: { select: { name: true, image: true } }, book: { select: { title: true } } },
+      include: { user: { select: { name: true, image: true } }, book: { select: { title: true } }, _count: { select: { comments: true } } },
     }),
     db.roomMember.findMany({
       where: { roomId: room.id, status: "ACTIVE" },

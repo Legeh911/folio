@@ -31,7 +31,7 @@ Demo login: `abena@folio.test` / `folio-demo` (other seeded users: kwame, akosua
 
 ## Scripts
 
-`npm test` (Vitest — the permission tests run against the seeded DB), `npm run typecheck`, `npm run lint`.
+`npm test` (Vitest — permission, social and server-action tests run against the seeded DB and clean up after themselves), `npm run typecheck`, `npm run lint`.
 
 ## Status
 
@@ -41,8 +41,13 @@ Demo login: `abena@folio.test` / `folio-demo` (other seeded users: kwame, akosua
 - [x] Rooms: directory, create (with first book + email invites), room page tabs, join / request access / approve / leave, add book
 - [x] Library: My Library (filters, collections), public catalog, book page, EPUB/PDF upload with metadata + cover extraction
 - [x] Reader: epub.js / pdf.js, themes & font prefs saved to your account, progress + reading sessions, private notes or room highlights from a selection
-- [ ] Onboarding interest picker; S3/R2 in production (set the `S3_*` env vars — local disk is used otherwise)
-- [ ] Social, notifications & moderation, competitions — Phases 2–4
+- [x] Onboarding: interest picker after sign-up (`/welcome`), room suggestions from interests
+- [x] Phase 2 social: chapter threads, replies (one level of nesting), likes, highlight conversations, reviews,
+      follows, profiles with public activity, Discover, search, Discussions feed, settings (profile, interests,
+      privacy, notification prefs, reader defaults, account deletion)
+- [ ] Phase 3: realtime updates, email delivery, moderation tools (roles, flags), invite accept flow
+- [ ] Phase 4: competitions
+- [ ] Production: set the `S3_*` env vars for S3/R2 (local disk is used otherwise)
 
 ## Storage
 

@@ -33,7 +33,7 @@ export async function signUpAction(_prev: AuthState, form: FormData): Promise<Au
   await db.user.create({
     data: { name, email, handle: await uniqueHandle(name), passwordHash: await hash(password) },
   });
-  return signInAction(undefined, form, "/home");
+  return signInAction(undefined, form, "/welcome");
 }
 
 export async function signInAction(_prev: AuthState, form: FormData, redirectTo = "/home"): Promise<AuthState> {

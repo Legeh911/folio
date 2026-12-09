@@ -7,6 +7,9 @@ import { decideJoinRequestAction, leaveRoomAction } from "@/server/actions/rooms
 import { ActionButton } from "@/components/ActionButton";
 import { AddBookToRoom } from "@/components/AddBookToRoom";
 import { JoinButton } from "@/components/JoinButton";
+import { LikeButton } from "@/components/LikeButton";
+import { NewThreadForm } from "@/components/NewThreadForm";
+import { getLikes } from "@/server/queries/discussions";
 import { Avatar, Cover } from "@/components/Avatar";
 import { card, chip, dangerBtn, h2, muted, pageMain, primaryBtn, secondaryBtn, tabCls } from "@/components/ui";
 import { plural, timeAgo } from "@/lib/format";
@@ -32,6 +35,7 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
   const isMember = membership?.status === "ACTIVE";
   const needsApproval = room.visibility === "PRIVATE" || room.requiresApproval;
   const current = content?.books.find((b) => b.shelf === "CURRENT");
+  const highlightLikes = await getLikes("ANNOTATION", tab === "highlights" ? (content?.highlights.map((h) => h.id) ?? []) : [], userId);
 
   return (
     <main className={pageMain}>
@@ -145,15 +149,19 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
 
           {tab === "discussions" && (
             <section className="flex flex-col gap-3">
-              {content.threads.length === 0 && <p className={muted}>No discussions yet. Chapter threads arrive in the next release.</p>}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="font-title text-title-lg text-light-on-surface">Chapter discussions</h2>
+                {isMember && <NewThreadForm roomId={room.id} books={content.books.map((b) => ({ id: b.bookId, title: b.book.title }))} />}
+              </div>
+              {content.threads.length === 0 && <p className={muted}>No discussions yet.{isMember ? " Start the first topic." : ""}</p>}
               {content.threads.map((t) => (
-                <article key={t.id} className={`${card} p-5 flex flex-col gap-1`}>
+                <Link key={t.id} href={`/rooms/${slug}/threads/${t.id}`} className={`${card} p-5 flex flex-col gap-1 hover:ring-2 hover:ring-light-primary/40`}>
                   <p className="font-label text-label-sm text-light-secondary">
-                    {[t.chapter && `Chapter ${t.chapter}`, t.book?.title].filter(Boolean).join(" · ")} · {plural(t._count.comments, "reply", "replies")}
+                    {[t.chapter && `Chapter ${t.chapter}`, t.book?.title, plural(t._count.comments, "reply", "replies")].filter(Boolean).join(" · ")}
                   </p>
                   <h3 className="font-title text-title-md text-light-on-surface">{t.title}</h3>
-                  <p className={muted}>Started by {t.author.name} · Last reply {timeAgo(t.lastReplyAt)}</p>
-                </article>
+                  <p className={muted}>Started by {t.author.name} · Last activity {timeAgo(t.lastReplyAt)}</p>
+                </Link>
               ))}
             </section>
           )}
@@ -172,6 +180,12 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
                   </header>
                   <blockquote className="font-headline text-title-lg text-light-on-surface border-l-4 border-accent pl-4">“{h.quote}”</blockquote>
                   {h.note && <p className="font-body text-body-md text-light-on-surface-variant">{h.note}</p>}
+                  <footer className="flex items-center gap-4">
+                    <LikeButton type="ANNOTATION" id={h.id} count={highlightLikes.get(h.id)?.count ?? 0} mine={!!highlightLikes.get(h.id)?.mine} disabled={!isMember} />
+                    <Link href={`/rooms/${slug}/highlights/${h.id}`} className="font-label text-label-sm text-light-primary hover:underline">
+                      {h._count.comments ? plural(h._count.comments, "reply", "replies") : "Discuss"}
+                    </Link>
+                  </footer>
                 </article>
               ))}
             </section>
